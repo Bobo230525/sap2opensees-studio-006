@@ -7,6 +7,11 @@ evaluation result `006(result)`.
 
 https://bobo230525.github.io/sap2opensees-studio-006/
 
+![Permanent QR code](qr-code.png)
+
+The same QR code is also available as a scalable vector at
+[`qr-code.svg`](qr-code.svg).
+
 The viewer includes:
 
 - the conversion and evaluation overview;
