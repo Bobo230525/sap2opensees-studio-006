@@ -1,0 +1,130 @@
+{
+ "schema_version": 1,
+ "status": "complete",
+ "created_at": "2026-11-11 15:44:58",
+ "input_model": "006(result).s2k",
+ "inspection": {
+  "model": {
+   "path": "006(result).s2k",
+   "name": "006(result).s2k",
+   "stem": "006(result)",
+   "size": 29132371,
+   "units": "KN, m, C",
+   "version": "26.3.0",
+   "save_after_analysis": "No",
+   "tables": 1408,
+   "joints": 24,
+   "frames": 76,
+   "areas": 0,
+   "restraints": 4,
+   "result_tables": [
+    "BASE REACTIONS",
+    "ELEMENT FORCES - FRAMES",
+    "ELEMENT JOINT FORCES - FRAMES",
+    "JOINT DISPLACEMENTS",
+    "JOINT REACTIONS",
+    "MODAL PERIODS AND FREQUENCIES"
+   ],
+   "has_results": true
+  },
+  "errors": [],
+  "warnings": [
+   "SaveFile=No is recorded, but result tables are present in this export. The evaluator will use the tables it can find."
+  ],
+  "ok": true
+ },
+ "artifacts": [
+  {
+   "id": "opensees",
+   "label": "Converted OpenSees model",
+   "rel": "conversion/006(result)_opensees.py",
+   "export_name": "006(result)_opensees.py",
+   "size": 60915,
+   "kind": "file"
+  },
+  {
+   "id": "conversion_report",
+   "label": "Conversion report",
+   "rel": "conversion/report_after_converting.md",
+   "export_name": "report_after_converting.md",
+   "size": 5804,
+   "kind": "file"
+  },
+  {
+   "id": "conversion_log",
+   "label": "Conversion log",
+   "rel": "conversion/006(result)_conversion_log.md",
+   "export_name": "006(result)_conversion_log.md",
+   "size": 14980,
+   "kind": "file"
+  },
+  {
+   "id": "dependency_report",
+   "label": "Function dependency report",
+   "rel": "conversion/006(result)_functions_and_dependency_graph.md",
+   "export_name": "006(result)_functions_and_dependency_graph.md",
+   "size": 21630,
+   "kind": "file"
+  },
+  {
+   "id": "dependency_graph",
+   "label": "Function dependency graph",
+   "rel": "conversion/006(result)_dependency_graph.png",
+   "export_name": "006(result)_dependency_graph.png",
+   "size": 443148,
+   "kind": "file"
+  },
+  {
+   "id": "unlisted_features",
+   "label": "Unlisted features",
+   "rel": "conversion/006(result)_unlisted_features.md",
+   "export_name": "006(result)_unlisted_features.md",
+   "size": 2480,
+   "kind": "file"
+  },
+  {
+   "id": "evaluation_report",
+   "label": "Evaluation summary",
+   "rel": "evaluation/006(result)_evaluation_report.md",
+   "export_name": "006(result)_evaluation_report.md",
+   "size": 15476,
+   "kind": "file"
+  },
+  {
+   "id": "evaluation_json",
+   "label": "Evaluation metrics JSON",
+   "rel": "evaluation/006(result)_evaluation.json",
+   "export_name": "006(result)_evaluation.json",
+   "size": 87350,
+   "kind": "file"
+  },
+  {
+   "id": "evaluation_data",
+   "label": "Evaluation raw data JSON",
+   "rel": "evaluation/006(result)_evaluation_data.json",
+   "export_name": "006(result)_evaluation_data.json",
+   "size": 1467670,
+   "kind": "file"
+  },
+  {
+   "id": "evaluation_visual",
+   "label": "Evaluation visual report",
+   "rel": "evaluation/006(result)_evaluation_visual.md",
+   "export_name": "006(result)_evaluation_visual.md",
+   "size": 21169,
+   "kind": "file"
+  },
+  {
+   "id": "evaluation_figures",
+   "label": "Evaluation figures",
+   "rel": "evaluation/006(result)_evaluation_figures",
+   "export_name": "006(result)_evaluation_figures",
+   "size": 7287368,
+   "kind": "folder"
+  }
+ ],
+ "errors": [],
+ "completed_at": "2026-11-11 15:45:05",
+ "converter_exit_code": 0,
+ "evaluator_exit_code": 0
+}

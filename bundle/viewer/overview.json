@@ -1,0 +1,1074 @@
+{
+ "model": {
+  "name": "006(result)",
+  "s2k": "006(result).s2k",
+  "ops": "006(result)_studio_3/_bundle/conversion/006(result)_opensees.py",
+  "units": "KN, m, C",
+  "version": "26.3.0",
+  "structure_override": null
+ },
+ "units": "KN, m, C",
+ "criteria": {
+  "r2": 0.995,
+  "displacement": 0.02,
+  "reaction": 0.02
+ },
+ "criteria_rows": [
+  {
+   "level": "Model definition",
+   "item": "Nodes, elements, sections, materials",
+   "measured": "24 of 24 joints, 76 of 76 elements, 1 section(s)",
+   "tolerance": "equivalent",
+   "required": "always",
+   "ok": true
+  },
+  {
+   "level": "Modal",
+   "item": "MAC",
+   "measured": "1.000 (worst of 12 paired mode groups)",
+   "tolerance": "> 0.9",
+   "required": "always",
+   "ok": true
+  },
+  {
+   "level": "Modal",
+   "item": "Period",
+   "measured": "0.00% (worst: SAP2000 mode 4 = 0.044234 s vs OpenSees mode 4 = 0.044234 s)",
+   "tolerance": "< 5.00%",
+   "required": "always",
+   "ok": true
+  },
+  {
+   "level": "Static",
+   "item": "Displacement (signed)",
+   "measured": "signed R² 1.00000, corr +1.00000, cosine +1.00000, RMSE 6.88e-06 m, max\\|err\\| 2.00e-05 m (worst case `WIND`; 0.02% of the peak)",
+   "tolerance": "signed R² ≥ 0.995, corr > 0 and < 2.00% of the peak",
+   "required": "always",
+   "ok": true
+  },
+  {
+   "level": "Static",
+   "item": "Reaction force (per support assembly)",
+   "measured": "0.05% vector error, cosine +1.00000 (worst case `1.2D+1.2L+1.2W`, joints 7: SAP2000 6.949 KN → OpenSees 6.952 KN; resultant magnitudes differ by 0.04%)",
+   "tolerance": "every support vector < 2.00%, cosine ≥ 0",
+   "required": "always",
+   "ok": true
+  },
+  {
+   "level": "Static",
+   "item": "Reaction moment (per support assembly)",
+   "measured": "not applicable: SAP2000 reports no support moment",
+   "tolerance": "< 2.00%",
+   "required": "when moments are present",
+   "ok": null
+  },
+  {
+   "level": "Static",
+   "item": "Reaction equilibrium",
+   "measured": "0.00% total-force vector error, cosine +1.00000 (case `WIND`)",
+   "tolerance": "< 2.00%, cosine ≥ 0",
+   "required": "always",
+   "ok": true
+  },
+  {
+   "level": "Static",
+   "item": "Reaction on inactive DOFs",
+   "measured": "not applicable: all six DOFs are active",
+   "tolerance": "< 2.00%",
+   "required": "when SAP2000 switches DOFs off",
+   "ok": null
+  },
+  {
+   "level": "Dynamic",
+   "item": "Peak displacement / acceleration",
+   "measured": "not evaluated",
+   "tolerance": "as in the criteria file",
+   "required": "if dynamic",
+   "ok": null
+  }
+ ],
+ "inspection": {
+  "model": {
+   "path": "006(result).s2k",
+   "name": "006(result).s2k",
+   "stem": "006(result)",
+   "size": 29132371,
+   "units": "KN, m, C",
+   "version": "26.3.0",
+   "save_after_analysis": "No",
+   "tables": 1408,
+   "joints": 24,
+   "frames": 76,
+   "areas": 0,
+   "restraints": 4,
+   "result_tables": [
+    "BASE REACTIONS",
+    "ELEMENT FORCES - FRAMES",
+    "ELEMENT JOINT FORCES - FRAMES",
+    "JOINT DISPLACEMENTS",
+    "JOINT REACTIONS",
+    "MODAL PERIODS AND FREQUENCIES"
+   ],
+   "has_results": true
+  },
+  "errors": [],
+  "warnings": [
+   "SaveFile=No is recorded, but result tables are present in this export. The evaluator will use the tables it can find."
+  ],
+  "ok": true
+ },
+ "status": {
+  "ops_error": null,
+  "skipped": [
+   {
+    "what": "static case Envelope",
+    "why": "the result case is not a static load case or linear-add combination"
+   }
+  ],
+  "ops_runs": [
+   "112 nodes, 164 elements, patterns [1, 2, 3]",
+   "modal 24 mode(s) via constraints(Transformation)",
+   "static pattern 1 via constraints(Transformation)",
+   "static pattern 2 via constraints(Transformation)",
+   "static pattern 3 via constraints(Transformation)",
+   "static pattern 1 via constraints(Transformation)",
+   "static pattern 2 via constraints(Transformation)",
+   "static pattern 3 via constraints(Transformation)",
+   "static pattern 1 via constraints(Transformation)",
+   "static pattern 3 via constraints(Transformation)",
+   "static pattern 1 via constraints(Transformation)",
+   "static pattern 2 via constraints(Transformation)"
+  ]
+ },
+ "metrics": {
+  "nodes": {
+   "sap_total": 24,
+   "ops_total": 112,
+   "matched": 24,
+   "sap_only": [],
+   "ops_only": [
+    900057,
+    900059,
+    900061,
+    900063,
+    900065,
+    900067,
+    900069,
+    900071,
+    900073,
+    900075,
+    900077,
+    900079,
+    900081,
+    900083,
+    900085,
+    900087,
+    900089,
+    900091,
+    900093,
+    900095,
+    900097,
+    900099,
+    900101,
+    900103,
+    900105,
+    900107,
+    900109,
+    900111,
+    900113,
+    900115,
+    900117,
+    900119,
+    900121,
+    900123,
+    900125,
+    900127,
+    900129,
+    900131,
+    900133,
+    900135,
+    900137,
+    900139,
+    900141,
+    900143,
+    900145,
+    900147,
+    900149,
+    900151,
+    900153,
+    900155,
+    900157,
+    900159,
+    900161,
+    900163,
+    900165,
+    900167,
+    900169,
+    900171,
+    900173,
+    900175,
+    900177,
+    900179,
+    900181,
+    900183,
+    900185,
+    900187,
+    900189,
+    900191,
+    900193,
+    900195,
+    900197,
+    900199,
+    900201,
+    900203,
+    900205,
+    900207,
+    900209,
+    900211,
+    900213,
+    900215,
+    900217,
+    900219,
+    900221,
+    900223,
+    900225,
+    900227,
+    900229,
+    900231
+   ],
+   "ops_only_on_joint": [
+    900057,
+    900059,
+    900061,
+    900063,
+    900065,
+    900067,
+    900069,
+    900071,
+    900073,
+    900075,
+    900077,
+    900079,
+    900081,
+    900083,
+    900085,
+    900087,
+    900089,
+    900091,
+    900093,
+    900095,
+    900097,
+    900099,
+    900101,
+    900103,
+    900105,
+    900107,
+    900109,
+    900111,
+    900113,
+    900115,
+    900117,
+    900119,
+    900121,
+    900123,
+    900125,
+    900127,
+    900129,
+    900131,
+    900133,
+    900135,
+    900137,
+    900139,
+    900141,
+    900143,
+    900145,
+    900147,
+    900149,
+    900151,
+    900153,
+    900155,
+    900157,
+    900159,
+    900161,
+    900163,
+    900165,
+    900167,
+    900169,
+    900171,
+    900173,
+    900175,
+    900177,
+    900179,
+    900181,
+    900183,
+    900185,
+    900187,
+    900189,
+    900191,
+    900193,
+    900195,
+    900197,
+    900199,
+    900201,
+    900203,
+    900205,
+    900207,
+    900209,
+    900211,
+    900213,
+    900215,
+    900217,
+    900219,
+    900221,
+    900223,
+    900225,
+    900227,
+    900229,
+    900231
+   ],
+   "ops_only_elsewhere": []
+  },
+  "elements": {
+   "matched": 76,
+   "sap_total": 76,
+   "sap_unmatched_nodes": [],
+   "ops_total": 164
+  },
+  "worst_period": {
+   "sap_mode": 4,
+   "ops_mode": 4,
+   "mac": 0.9999999924872285,
+   "sap_period": 0.04423449642477627,
+   "ops_period": 0.044233518260270194,
+   "difference": 2.2113160206029815e-05
+  },
+  "smallest_mac": {
+   "sap_mode": 6,
+   "ops_mode": 6,
+   "mac": 0.9999969369556686,
+   "sap_period": 0.028616748122593027,
+   "ops_period": 0.02861668462645377,
+   "difference": 2.2188453762880015e-06
+  },
+  "static": [
+   {
+    "case": "DEAD",
+    "patterns": [
+     1
+    ],
+    "displacement_r2": 0.9999999999901539,
+    "displacement_rmse": 1.9159002085894874e-09,
+    "displacement_peak_difference": 2.3863318243208867e-06,
+    "reaction_r2": 0.9999999999963358,
+    "reaction_peak_difference": 4.000061069687383e-06
+   },
+   {
+    "case": "LIVE",
+    "patterns": [
+     2
+    ],
+    "displacement_r2": 0.9999999999645499,
+    "displacement_rmse": 1.1595740366816667e-08,
+    "displacement_peak_difference": 8.03365090219547e-06,
+    "reaction_r2": 0.999999999996843,
+    "reaction_peak_difference": 6.399896555588875e-06
+   },
+   {
+    "case": "WIND",
+    "patterns": [
+     3
+    ],
+    "displacement_r2": 0.9999999994855671,
+    "displacement_rmse": 6.881327306435677e-06,
+    "displacement_peak_difference": 0.00017942354421349846,
+    "reaction_r2": 0.9999999980234602,
+    "reaction_peak_difference": 8.880959274059949e-05
+   },
+   {
+    "case": "1.2D+1.2L+1.2W",
+    "patterns": [
+     1,
+     2,
+     3
+    ],
+    "displacement_r2": 0.9999999994458899,
+    "displacement_rmse": 8.250456705783893e-06,
+    "displacement_peak_difference": 0.00017914286394488118,
+    "reaction_r2": 0.9999999972364588,
+    "reaction_peak_difference": 7.892176773951619e-05
+   },
+   {
+    "case": "1.4D+1.4W",
+    "patterns": [
+     1,
+     3
+    ],
+    "displacement_r2": 0.9999999994807813,
+    "displacement_rmse": 9.636193303896795e-06,
+    "displacement_peak_difference": 0.0001794002227548417,
+    "reaction_r2": 0.9999999978889005,
+    "reaction_peak_difference": 8.659588494894489e-05
+   },
+   {
+    "case": "1.4D+1.6L",
+    "patterns": [
+     1,
+     2
+    ],
+    "displacement_r2": 0.9999999999867142,
+    "displacement_rmse": 1.7977395257140588e-08,
+    "displacement_peak_difference": 6.192699417653352e-06,
+    "reaction_r2": 0.9999999999986209,
+    "reaction_peak_difference": 4.740638698073781e-06
+   }
+  ]
+ },
+ "modal": [
+  {
+   "index": 1,
+   "slug": "mode_001.json",
+   "sap_mode": 1,
+   "ops_mode": 1,
+   "mac": 0.9999999999202546,
+   "sap_period": 0.2850142592580171,
+   "ops_period": 0.2850201684536968,
+   "difference": 2.073298260621883e-05
+  },
+  {
+   "index": 2,
+   "slug": "mode_002.json",
+   "sap_mode": 2,
+   "ops_mode": 2,
+   "mac": 0.9999999998318438,
+   "sap_period": 0.11220308199705732,
+   "ops_period": 0.11220490042679526,
+   "difference": 1.6206593487227215e-05
+  },
+  {
+   "index": 3,
+   "slug": "mode_003.json",
+   "sap_mode": 3,
+   "ops_mode": 3,
+   "mac": 0.9999999986059195,
+   "sap_period": 0.051730096283683476,
+   "ops_period": 0.05172953126897924,
+   "difference": 1.0922359416079875e-05
+  },
+  {
+   "index": 4,
+   "slug": "mode_004.json",
+   "sap_mode": 4,
+   "ops_mode": 4,
+   "mac": 0.9999999924872285,
+   "sap_period": 0.04423449642477627,
+   "ops_period": 0.044233518260270194,
+   "difference": 2.2113160206029815e-05
+  },
+  {
+   "index": 5,
+   "slug": "mode_005.json",
+   "sap_mode": 5,
+   "ops_mode": 5,
+   "mac": 0.9999999942077925,
+   "sap_period": 0.0401164238703005,
+   "ops_period": 0.04011648490931993,
+   "difference": 1.521546876497472e-06
+  },
+  {
+   "index": 6,
+   "slug": "mode_006.json",
+   "sap_mode": 6,
+   "ops_mode": 6,
+   "mac": 0.9999969369556686,
+   "sap_period": 0.028616748122593027,
+   "ops_period": 0.02861668462645377,
+   "difference": 2.2188453762880015e-06
+  },
+  {
+   "index": 7,
+   "slug": "mode_007.json",
+   "sap_mode": 7,
+   "ops_mode": 7,
+   "mac": 0.9999974559151917,
+   "sap_period": 0.02849423091437768,
+   "ops_period": 0.02849387400669541,
+   "difference": 1.2525612056070702e-05
+  },
+  {
+   "index": 8,
+   "slug": "mode_008.json",
+   "sap_mode": 8,
+   "ops_mode": 8,
+   "mac": 0.999999999940859,
+   "sap_period": 0.021036537596036405,
+   "ops_period": 0.021036514700169692,
+   "difference": 1.088385700757528e-06
+  },
+  {
+   "index": 9,
+   "slug": "mode_009.json",
+   "sap_mode": 9,
+   "ops_mode": 9,
+   "mac": 0.999999999935408,
+   "sap_period": 0.019420901561735475,
+   "ops_period": 0.01942091254086796,
+   "difference": 5.653255823474454e-07
+  },
+  {
+   "index": 10,
+   "slug": "mode_010.json",
+   "sap_mode": 10,
+   "ops_mode": 10,
+   "mac": 0.9999999991776203,
+   "sap_period": 0.017298389150965716,
+   "ops_period": 0.017298290802710885,
+   "difference": 5.6853996041701465e-06
+  },
+  {
+   "index": 11,
+   "slug": "mode_011.json",
+   "sap_mode": 11,
+   "ops_mode": 11,
+   "mac": 0.9999999998990146,
+   "sap_period": 0.014757958460229037,
+   "ops_period": 0.014757955468599704,
+   "difference": 2.0271295255444596e-07
+  },
+  {
+   "index": 12,
+   "slug": "mode_012.json",
+   "sap_mode": 12,
+   "ops_mode": 12,
+   "mac": 0.9999999965699131,
+   "sap_period": 0.012894185929159578,
+   "ops_period": 0.01289418222429827,
+   "difference": 2.8732805069816393e-07
+  }
+ ],
+ "modal_available": {
+  "sap_modes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ops_modes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "sap_periods": {
+   "1": 0.2850142592580171,
+   "2": 0.11220308199705732,
+   "3": 0.051730096283683476,
+   "4": 0.04423449642477627,
+   "5": 0.0401164238703005,
+   "6": 0.028616748122593027,
+   "7": 0.02849423091437768,
+   "8": 0.021036537596036405,
+   "9": 0.019420901561735475,
+   "10": 0.017298389150965716,
+   "11": 0.014757958460229037,
+   "12": 0.012894185929159578
+  },
+  "ops_periods": {
+   "1": 0.2850201684536968,
+   "2": 0.11220490042679526,
+   "3": 0.05172953126897924,
+   "4": 0.044233518260270194,
+   "5": 0.04011648490931993,
+   "6": 0.02861668462645377,
+   "7": 0.02849387400669541,
+   "8": 0.021036514700169692,
+   "9": 0.01942091254086796,
+   "10": 0.017298290802710885,
+   "11": 0.014757955468599704,
+   "12": 0.01289418222429827,
+   "13": 0.012697645321124102,
+   "14": 0.012606129398752643,
+   "15": 0.011889470750868863,
+   "16": 0.010666378204066932,
+   "17": 0.009347719749546247,
+   "18": 0.009218979703734852,
+   "19": 0.009047763297685703,
+   "20": 0.007965492337224303,
+   "21": 0.007880566842803962,
+   "22": 0.006551964318660413,
+   "23": 0.006423220549443389,
+   "24": 0.006413561944176607
+  }
+ },
+ "static": [
+  {
+   "index": 1,
+   "slug": "case_001.json",
+   "case": "DEAD",
+   "patterns": [
+    1
+   ],
+   "displacement_r2": 0.9999999999901539,
+   "displacement_rmse": 1.9159002085894874e-09,
+   "displacement_sap_peak": 0.0013004142165521277,
+   "displacement_ops_peak": 0.0013004173197719575,
+   "displacement_peak_difference": 2.3863318243208867e-06,
+   "reaction_r2": 0.9999999999963358,
+   "reaction_peak_difference": 4.000061069687383e-06
+  },
+  {
+   "index": 2,
+   "slug": "case_002.json",
+   "case": "LIVE",
+   "patterns": [
+    2
+   ],
+   "displacement_r2": 0.9999999999645499,
+   "displacement_rmse": 1.1595740366816667e-08,
+   "displacement_sap_peak": 0.0032510355413803197,
+   "displacement_ops_peak": 0.0032510616590649298,
+   "displacement_peak_difference": 8.03365090219547e-06,
+   "reaction_r2": 0.999999999996843,
+   "reaction_peak_difference": 6.399896555588875e-06
+  },
+  {
+   "index": 3,
+   "slug": "case_003.json",
+   "case": "WIND",
+   "patterns": [
+    3
+   ],
+   "displacement_r2": 0.9999999994855671,
+   "displacement_rmse": 6.881327306435677e-06,
+   "displacement_sap_peak": 0.1113072296360994,
+   "displacement_ops_peak": 0.1113272007737373,
+   "displacement_peak_difference": 0.00017942354421349846,
+   "reaction_r2": 0.9999999980234602,
+   "reaction_peak_difference": 8.880959274059949e-05
+  },
+  {
+   "index": 4,
+   "slug": "case_004.json",
+   "case": "1.2D+1.2L+1.2W",
+   "patterns": [
+    1,
+    2,
+    3
+   ],
+   "displacement_r2": 0.9999999994458899,
+   "displacement_rmse": 8.250456705783893e-06,
+   "displacement_sap_peak": 0.13361486585649218,
+   "displacement_ops_peak": 0.13363880200622733,
+   "displacement_peak_difference": 0.00017914286394488118,
+   "reaction_r2": 0.9999999972364588,
+   "reaction_peak_difference": 7.892176773951619e-05
+  },
+  {
+   "index": 5,
+   "slug": "case_005.json",
+   "case": "1.4D+1.4W",
+   "patterns": [
+    1,
+    3
+   ],
+   "displacement_r2": 0.9999999994807813,
+   "displacement_rmse": 9.636193303896795e-06,
+   "displacement_sap_peak": 0.15583467212465366,
+   "displacement_ops_peak": 0.15586262889954575,
+   "displacement_peak_difference": 0.0001794002227548417,
+   "reaction_r2": 0.9999999978889005,
+   "reaction_peak_difference": 8.659588494894489e-05
+  },
+  {
+   "index": 6,
+   "slug": "case_006.json",
+   "case": "1.4D+1.6L",
+   "patterns": [
+    1,
+    2
+   ],
+   "displacement_r2": 0.9999999999867142,
+   "displacement_rmse": 1.7977395257140588e-08,
+   "displacement_sap_peak": 0.007022236769381491,
+   "displacement_ops_peak": 0.0070222802559830435,
+   "displacement_peak_difference": 6.192699417653352e-06,
+   "reaction_r2": 0.9999999999986209,
+   "reaction_peak_difference": 4.740638698073781e-06
+  }
+ ],
+ "figures": [
+  {
+   "name": "elevation.png",
+   "category": "geometry",
+   "label": "geometry / elevation.png",
+   "rel": "evaluation/006(result)_evaluation_figures/geometry/elevation.png"
+  },
+  {
+   "name": "plan.png",
+   "category": "geometry",
+   "label": "geometry / plan.png",
+   "rel": "evaluation/006(result)_evaluation_figures/geometry/plan.png"
+  },
+  {
+   "name": "elevation.png",
+   "category": "matching",
+   "label": "matching / elevation.png",
+   "rel": "evaluation/006(result)_evaluation_figures/matching/elevation.png"
+  },
+  {
+   "name": "plan.png",
+   "category": "matching",
+   "label": "matching / plan.png",
+   "rel": "evaluation/006(result)_evaluation_figures/matching/plan.png"
+  },
+  {
+   "name": "mac_matrix.png",
+   "category": "mode_shape",
+   "label": "mode_shape / mac_matrix.png",
+   "rel": "evaluation/006(result)_evaluation_figures/mode_shape/mac_matrix.png"
+  },
+  {
+   "name": "mode_001_ops_001.png",
+   "category": "mode_shape",
+   "label": "mode_shape / mode_001_ops_001.png",
+   "rel": "evaluation/006(result)_evaluation_figures/mode_shape/mode_001_ops_001.png"
+  },
+  {
+   "name": "mode_002_ops_002.png",
+   "category": "mode_shape",
+   "label": "mode_shape / mode_002_ops_002.png",
+   "rel": "evaluation/006(result)_evaluation_figures/mode_shape/mode_002_ops_002.png"
+  },
+  {
+   "name": "mode_003_ops_003.png",
+   "category": "mode_shape",
+   "label": "mode_shape / mode_003_ops_003.png",
+   "rel": "evaluation/006(result)_evaluation_figures/mode_shape/mode_003_ops_003.png"
+  },
+  {
+   "name": "mode_004_ops_004.png",
+   "category": "mode_shape",
+   "label": "mode_shape / mode_004_ops_004.png",
+   "rel": "evaluation/006(result)_evaluation_figures/mode_shape/mode_004_ops_004.png"
+  },
+  {
+   "name": "mode_005_ops_005.png",
+   "category": "mode_shape",
+   "label": "mode_shape / mode_005_ops_005.png",
+   "rel": "evaluation/006(result)_evaluation_figures/mode_shape/mode_005_ops_005.png"
+  },
+  {
+   "name": "mode_006_ops_006.png",
+   "category": "mode_shape",
+   "label": "mode_shape / mode_006_ops_006.png",
+   "rel": "evaluation/006(result)_evaluation_figures/mode_shape/mode_006_ops_006.png"
+  },
+  {
+   "name": "mode_007_ops_007.png",
+   "category": "mode_shape",
+   "label": "mode_shape / mode_007_ops_007.png",
+   "rel": "evaluation/006(result)_evaluation_figures/mode_shape/mode_007_ops_007.png"
+  },
+  {
+   "name": "mode_008_ops_008.png",
+   "category": "mode_shape",
+   "label": "mode_shape / mode_008_ops_008.png",
+   "rel": "evaluation/006(result)_evaluation_figures/mode_shape/mode_008_ops_008.png"
+  },
+  {
+   "name": "mode_009_ops_009.png",
+   "category": "mode_shape",
+   "label": "mode_shape / mode_009_ops_009.png",
+   "rel": "evaluation/006(result)_evaluation_figures/mode_shape/mode_009_ops_009.png"
+  },
+  {
+   "name": "mode_010_ops_010.png",
+   "category": "mode_shape",
+   "label": "mode_shape / mode_010_ops_010.png",
+   "rel": "evaluation/006(result)_evaluation_figures/mode_shape/mode_010_ops_010.png"
+  },
+  {
+   "name": "mode_011_ops_011.png",
+   "category": "mode_shape",
+   "label": "mode_shape / mode_011_ops_011.png",
+   "rel": "evaluation/006(result)_evaluation_figures/mode_shape/mode_011_ops_011.png"
+  },
+  {
+   "name": "mode_012_ops_012.png",
+   "category": "mode_shape",
+   "label": "mode_shape / mode_012_ops_012.png",
+   "rel": "evaluation/006(result)_evaluation_figures/mode_shape/mode_012_ops_012.png"
+  },
+  {
+   "name": "periods.png",
+   "category": "mode_shape",
+   "label": "mode_shape / periods.png",
+   "rel": "evaluation/006(result)_evaluation_figures/mode_shape/periods.png"
+  },
+  {
+   "name": "deformation_1.2D_1.2L_1.2W_difference.png",
+   "category": "static",
+   "label": "static / deformation_1.2D_1.2L_1.2W_difference.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/deformation_1.2D_1.2L_1.2W_difference.png"
+  },
+  {
+   "name": "deformation_1.2D_1.2L_1.2W_opensees.png",
+   "category": "static",
+   "label": "static / deformation_1.2D_1.2L_1.2W_opensees.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/deformation_1.2D_1.2L_1.2W_opensees.png"
+  },
+  {
+   "name": "deformation_1.2D_1.2L_1.2W_sap.png",
+   "category": "static",
+   "label": "static / deformation_1.2D_1.2L_1.2W_sap.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/deformation_1.2D_1.2L_1.2W_sap.png"
+  },
+  {
+   "name": "deformation_1.4D_1.4W_difference.png",
+   "category": "static",
+   "label": "static / deformation_1.4D_1.4W_difference.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/deformation_1.4D_1.4W_difference.png"
+  },
+  {
+   "name": "deformation_1.4D_1.4W_opensees.png",
+   "category": "static",
+   "label": "static / deformation_1.4D_1.4W_opensees.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/deformation_1.4D_1.4W_opensees.png"
+  },
+  {
+   "name": "deformation_1.4D_1.4W_sap.png",
+   "category": "static",
+   "label": "static / deformation_1.4D_1.4W_sap.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/deformation_1.4D_1.4W_sap.png"
+  },
+  {
+   "name": "deformation_1.4D_1.6L_difference.png",
+   "category": "static",
+   "label": "static / deformation_1.4D_1.6L_difference.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/deformation_1.4D_1.6L_difference.png"
+  },
+  {
+   "name": "deformation_1.4D_1.6L_opensees.png",
+   "category": "static",
+   "label": "static / deformation_1.4D_1.6L_opensees.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/deformation_1.4D_1.6L_opensees.png"
+  },
+  {
+   "name": "deformation_1.4D_1.6L_sap.png",
+   "category": "static",
+   "label": "static / deformation_1.4D_1.6L_sap.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/deformation_1.4D_1.6L_sap.png"
+  },
+  {
+   "name": "deformation_DEAD_difference.png",
+   "category": "static",
+   "label": "static / deformation_DEAD_difference.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/deformation_DEAD_difference.png"
+  },
+  {
+   "name": "deformation_DEAD_opensees.png",
+   "category": "static",
+   "label": "static / deformation_DEAD_opensees.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/deformation_DEAD_opensees.png"
+  },
+  {
+   "name": "deformation_DEAD_sap.png",
+   "category": "static",
+   "label": "static / deformation_DEAD_sap.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/deformation_DEAD_sap.png"
+  },
+  {
+   "name": "deformation_LIVE_difference.png",
+   "category": "static",
+   "label": "static / deformation_LIVE_difference.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/deformation_LIVE_difference.png"
+  },
+  {
+   "name": "deformation_LIVE_opensees.png",
+   "category": "static",
+   "label": "static / deformation_LIVE_opensees.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/deformation_LIVE_opensees.png"
+  },
+  {
+   "name": "deformation_LIVE_sap.png",
+   "category": "static",
+   "label": "static / deformation_LIVE_sap.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/deformation_LIVE_sap.png"
+  },
+  {
+   "name": "deformation_WIND_difference.png",
+   "category": "static",
+   "label": "static / deformation_WIND_difference.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/deformation_WIND_difference.png"
+  },
+  {
+   "name": "deformation_WIND_opensees.png",
+   "category": "static",
+   "label": "static / deformation_WIND_opensees.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/deformation_WIND_opensees.png"
+  },
+  {
+   "name": "deformation_WIND_sap.png",
+   "category": "static",
+   "label": "static / deformation_WIND_sap.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/deformation_WIND_sap.png"
+  },
+  {
+   "name": "displacement_difference_map_1.2D_1.2L_1.2W.png",
+   "category": "static",
+   "label": "static / displacement_difference_map_1.2D_1.2L_1.2W.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/displacement_difference_map_1.2D_1.2L_1.2W.png"
+  },
+  {
+   "name": "displacement_difference_map_1.4D_1.4W.png",
+   "category": "static",
+   "label": "static / displacement_difference_map_1.4D_1.4W.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/displacement_difference_map_1.4D_1.4W.png"
+  },
+  {
+   "name": "displacement_difference_map_1.4D_1.6L.png",
+   "category": "static",
+   "label": "static / displacement_difference_map_1.4D_1.6L.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/displacement_difference_map_1.4D_1.6L.png"
+  },
+  {
+   "name": "displacement_difference_map_DEAD.png",
+   "category": "static",
+   "label": "static / displacement_difference_map_DEAD.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/displacement_difference_map_DEAD.png"
+  },
+  {
+   "name": "displacement_difference_map_LIVE.png",
+   "category": "static",
+   "label": "static / displacement_difference_map_LIVE.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/displacement_difference_map_LIVE.png"
+  },
+  {
+   "name": "displacement_difference_map_WIND.png",
+   "category": "static",
+   "label": "static / displacement_difference_map_WIND.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/displacement_difference_map_WIND.png"
+  },
+  {
+   "name": "displacement_joint_by_joint.png",
+   "category": "static",
+   "label": "static / displacement_joint_by_joint.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/displacement_joint_by_joint.png"
+  },
+  {
+   "name": "displacement_residual_1.2D_1.2L_1.2W.png",
+   "category": "static",
+   "label": "static / displacement_residual_1.2D_1.2L_1.2W.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/displacement_residual_1.2D_1.2L_1.2W.png"
+  },
+  {
+   "name": "displacement_residual_1.4D_1.4W.png",
+   "category": "static",
+   "label": "static / displacement_residual_1.4D_1.4W.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/displacement_residual_1.4D_1.4W.png"
+  },
+  {
+   "name": "displacement_residual_1.4D_1.6L.png",
+   "category": "static",
+   "label": "static / displacement_residual_1.4D_1.6L.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/displacement_residual_1.4D_1.6L.png"
+  },
+  {
+   "name": "displacement_residual_DEAD.png",
+   "category": "static",
+   "label": "static / displacement_residual_DEAD.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/displacement_residual_DEAD.png"
+  },
+  {
+   "name": "displacement_residual_LIVE.png",
+   "category": "static",
+   "label": "static / displacement_residual_LIVE.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/displacement_residual_LIVE.png"
+  },
+  {
+   "name": "displacement_residual_WIND.png",
+   "category": "static",
+   "label": "static / displacement_residual_WIND.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/displacement_residual_WIND.png"
+  },
+  {
+   "name": "load_source_table.png",
+   "category": "static",
+   "label": "static / load_source_table.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/load_source_table.png"
+  },
+  {
+   "name": "load_total_reaction.png",
+   "category": "static",
+   "label": "static / load_total_reaction.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/load_total_reaction.png"
+  },
+  {
+   "name": "reactions_1.2D_1.2L_1.2W.png",
+   "category": "static",
+   "label": "static / reactions_1.2D_1.2L_1.2W.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/reactions_1.2D_1.2L_1.2W.png"
+  },
+  {
+   "name": "reactions_1.4D_1.4W.png",
+   "category": "static",
+   "label": "static / reactions_1.4D_1.4W.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/reactions_1.4D_1.4W.png"
+  },
+  {
+   "name": "reactions_1.4D_1.6L.png",
+   "category": "static",
+   "label": "static / reactions_1.4D_1.6L.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/reactions_1.4D_1.6L.png"
+  },
+  {
+   "name": "reactions_DEAD.png",
+   "category": "static",
+   "label": "static / reactions_DEAD.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/reactions_DEAD.png"
+  },
+  {
+   "name": "reactions_LIVE.png",
+   "category": "static",
+   "label": "static / reactions_LIVE.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/reactions_LIVE.png"
+  },
+  {
+   "name": "reactions_WIND.png",
+   "category": "static",
+   "label": "static / reactions_WIND.png",
+   "rel": "evaluation/006(result)_evaluation_figures/static/reactions_WIND.png"
+  }
+ ],
+ "model_path": "006(result).s2k",
+ "base_path": "006(result).s2k",
+ "result_path": "006(result).s2k",
+ "generated_at": "2026-11-11 15:45:05"
+}

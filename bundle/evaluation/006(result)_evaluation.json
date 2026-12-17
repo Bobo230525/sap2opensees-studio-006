@@ -1,0 +1,4214 @@
+{
+ "model": {
+  "name": "006(result)",
+  "s2k": "006(result).s2k",
+  "ops": "006(result)_studio_3/_bundle/conversion/006(result)_opensees.py",
+  "units": "KN, m, C",
+  "version": "26.3.0",
+  "structure_override": null
+ },
+ "sap": {
+  "path": "006(result).s2k",
+  "units": "KN, m, C",
+  "sap_version": "26.3.0",
+  "nodes": 24,
+  "frames": 76,
+  "areas": 0,
+  "restraints": 4,
+  "active_dof": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "joint_springs": 0,
+  "support_joints": 4,
+  "cases": {
+   "DEAD": {
+    "type": "LinStatic",
+    "status": "Finished"
+   },
+   "MODAL": {
+    "type": "LinModal",
+    "status": "Finished"
+   },
+   "LIVE": {
+    "type": "LinStatic",
+    "status": "Finished"
+   },
+   "WIND": {
+    "type": "LinStatic",
+    "status": "Finished"
+   }
+  },
+  "modal": {
+   "case": "MODAL",
+   "modes": 12,
+   "type": "Eigen"
+  },
+  "analysis_model": {},
+  "analysis_messages": [
+   {
+    "type": "Information",
+    "case": "N/A",
+    "message": "TOTAL TIME FOR THIS ANALYSIS: 00:00:00"
+   }
+  ],
+  "has_results": true,
+  "result_tables": {
+   "periods": [
+    "MODAL PERIODS AND FREQUENCIES"
+   ],
+   "joint_displacements": [
+    "JOINT DISPLACEMENTS"
+   ],
+   "joint_reactions": [
+    "JOINT REACTIONS"
+   ],
+   "base_reactions": [
+    "BASE REACTIONS"
+   ]
+  },
+  "saved_after_analysis": "No",
+  "modes_available": {
+   "MODAL": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "periods_available": {
+   "MODAL": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "displacement_cases": [
+   "1.2D+1.2L+1.2W",
+   "1.4D+1.4W",
+   "1.4D+1.6L",
+   "DEAD",
+   "Envelope",
+   "LIVE",
+   "WIND"
+  ],
+  "reaction_cases": [
+   "1.2D+1.2L+1.2W",
+   "1.4D+1.4W",
+   "1.4D+1.6L",
+   "DEAD",
+   "Envelope",
+   "LIVE",
+   "MODAL",
+   "WIND"
+  ]
+ },
+ "static": [
+  {
+   "case": "DEAD",
+   "displacement": {
+    "nodes": 24,
+    "sap_peak": 0.0013004142165521277,
+    "sap_peak_node": "9",
+    "ops_peak": 0.0013004173197719575,
+    "ops_peak_node": 4,
+    "peak_difference": 2.3863318243208867e-06,
+    "rms_difference": 2.551830379328816e-06,
+    "r2": 0.9999999999901539,
+    "r2_sse": 0.9999999999841922,
+    "signed_correlation": 0.9999999999950769,
+    "cosine_similarity": 0.9999999999943852,
+    "rmse": 1.9159002085894874e-09,
+    "rmse_magnitude": 3.3184365035088014e-09,
+    "max_abs": 4.844526575023331e-09,
+    "worst_difference": 3.7253718956317915e-06,
+    "worst_node": "17",
+    "worst_node_tag": 17,
+    "worst_sap": 0.0008710138596414631,
+    "worst_ops": 0.0008710166197938468,
+    "worst_sap_vector": [
+     2.1680873091286405e-05,
+     1.0006626913290681e-05,
+     -0.0008706864825224611,
+     -7.041082341988477e-06,
+     -0.00025424260557783057,
+     -4.620546789224751e-07
+    ],
+    "worst_ops_vector": [
+     2.1681169728242326e-05,
+     1.0010633098741625e-05,
+     -0.0008706891902747365,
+     -7.04287958306987e-06,
+     -0.00025424303485337764,
+     -4.6181245869021946e-07
+    ],
+    "per_node": [
+     {
+      "sap": "1",
+      "ops": 1,
+      "sap_value": 0.0,
+      "ops_value": 0.0,
+      "difference": 0.0
+     },
+     {
+      "sap": "10",
+      "ops": 10,
+      "sap_value": 0.0012907165006125422,
+      "ops_value": 0.001290717706525706,
+      "difference": 1.2693347028861385e-09
+     },
+     {
+      "sap": "11",
+      "ops": 11,
+      "sap_value": 0.0008708133477549535,
+      "ops_value": 0.0008708127665749925,
+      "difference": 6.032042399519466e-10
+     },
+     {
+      "sap": "12",
+      "ops": 12,
+      "sap_value": 0.0,
+      "ops_value": 0.0,
+      "difference": 0.0
+     },
+     {
+      "sap": "13",
+      "ops": 13,
+      "sap_value": 0.0004062868207135222,
+      "ops_value": 0.0004062877154127669,
+      "difference": 4.733145564686114e-09
+     },
+     {
+      "sap": "14",
+      "ops": 14,
+      "sap_value": 0.0009098539221660931,
+      "ops_value": 0.0009098552325554731,
+      "difference": 4.111344803440526e-09
+     },
+     {
+      "sap": "15",
+      "ops": 15,
+      "sap_value": 0.001224600280031828,
+      "ops_value": 0.001224603195341382,
+      "difference": 4.63382556945953e-09
+     },
+     {
+      "sap": "16",
+      "ops": 16,
+      "sap_value": 0.001211833134405368,
+      "ops_value": 0.0012118360630731732,
+      "difference": 4.6823699585324745e-09
+     },
+     {
+      "sap": "17",
+      "ops": 17,
+      "sap_value": 0.0008710138596414631,
+      "ops_value": 0.0008710166197938468,
+      "difference": 4.844526575023331e-09
+     },
+     {
+      "sap": "18",
+      "ops": 18,
+      "sap_value": 0.00024252532975452786,
+      "ops_value": 0.00024252614869018393,
+      "difference": 4.69986690809846e-09
+     },
+     {
+      "sap": "19",
+      "ops": 19,
+      "sap_value": 0.00024252532975452853,
+      "ops_value": 0.00024252547354135156,
+      "difference": 4.652660090292693e-09
+     },
+     {
+      "sap": "2",
+      "ops": 2,
+      "sap_value": 0.0008708133477549531,
+      "ops_value": 0.0008708144652886618,
+      "difference": 1.1242992462474696e-09
+     },
+     {
+      "sap": "20",
+      "ops": 20,
+      "sap_value": 0.0008710138596414644,
+      "ops_value": 0.0008710143901790243,
+      "difference": 4.037627105880217e-09
+     },
+     {
+      "sap": "21",
+      "ops": 21,
+      "sap_value": 0.0012118331344053688,
+      "ops_value": 0.0012118349216307745,
+      "difference": 4.08674966119608e-09
+     },
+     {
+      "sap": "22",
+      "ops": 22,
+      "sap_value": 0.0012246002800318282,
+      "ops_value": 0.0012246015011326136,
+      "difference": 3.8535585416252405e-09
+     },
+     {
+      "sap": "23",
+      "ops": 23,
+      "sap_value": 0.0009098539221660941,
+      "ops_value": 0.000909853528902307,
+      "difference": 3.97886012468506e-09
+     },
+     {
+      "sap": "24",
+      "ops": 24,
+      "sap_value": 0.00040628682071352346,
+      "ops_value": 0.00040628690856656937,
+      "difference": 4.673707662223223e-09
+     },
+     {
+      "sap": "3",
+      "ops": 3,
+      "sap_value": 0.0012907165006125424,
+      "ops_value": 0.0012907187847053835,
+      "difference": 2.3092398108763718e-09
+     },
+     {
+      "sap": "4",
+      "ops": 4,
+      "sap_value": 0.001300414216552127,
+      "ops_value": 0.0013004173197719575,
+      "difference": 3.1438245926958627e-09
+     },
+     {
+      "sap": "5",
+      "ops": 5,
+      "sap_value": 0.0009159573138415498,
+      "ops_value": 0.0009159598267985579,
+      "difference": 2.544794393824594e-09
+     },
+     {
+      "sap": "6",
+      "ops": 6,
+      "sap_value": 0.0002855730409392613,
+      "ops_value": 0.0002855737434619323,
+      "difference": 7.025226709503514e-10
+     },
+     {
+      "sap": "7",
+      "ops": 7,
+      "sap_value": 0.0002855730409392616,
+      "ops_value": 0.0002855735375876592,
+      "difference": 4.966483975921317e-10
+     },
+     {
+      "sap": "8",
+      "ops": 8,
+      "sap_value": 0.000915957313841551,
+      "ops_value": 0.0009159584023298407,
+      "difference": 1.1686882869644242e-09
+     },
+     {
+      "sap": "9",
+      "ops": 9,
+      "sap_value": 0.0013004142165521277,
+      "ops_value": 0.001300415429628687,
+      "difference": 1.3469340941969457e-09
+     }
+    ]
+   },
+   "reaction": {
+    "nodes": 4,
+    "sap_peak": 2.5000196331474367,
+    "sap_peak_node": "12",
+    "ops_peak": 2.5000296333786447,
+    "ops_peak_node": 6,
+    "peak_difference": 4.000061069687383e-06,
+    "rms_difference": 2.0136776004770023e-06,
+    "r2": 0.9999999999963358,
+    "r2_sse": 0.9999999999951341,
+    "signed_correlation": 0.9999999999981679,
+    "cosine_similarity": 0.9999999999984723,
+    "rmse": 2.055217234876718e-06,
+    "rmse_magnitude": 5.034233536021726e-06,
+    "max_abs": 1.0000305415684341e-05,
+    "worst_difference": 4.0000907525251345e-06,
+    "worst_node": "6",
+    "worst_node_tag": 6,
+    "worst_sap": 2.5000196331474287,
+    "worst_ops": 2.5000296333786447,
+    "worst_sap_vector": [
+     0.0,
+     -0.009907881844960137,
+     2.4999999999999902,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "worst_ops_vector": [
+     0.0,
+     -0.00990796,
+     2.50001,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "per_node": [
+     {
+      "sap": "1",
+      "ops": 1,
+      "sap_value": 2.500019633147436,
+      "ops_value": 2.5000196330212736,
+      "difference": 4.48821155967398e-07
+     },
+     {
+      "sap": "12",
+      "ops": 12,
+      "sap_value": 2.5000196331474367,
+      "ops_value": 2.500019632902572,
+      "difference": 1.0782650623563576e-06
+     },
+     {
+      "sap": "6",
+      "ops": 6,
+      "sap_value": 2.5000196331474287,
+      "ops_value": 2.5000296333786447,
+      "difference": 1.0000305415684341e-05
+     },
+     {
+      "sap": "7",
+      "ops": 7,
+      "sap_value": 2.500019633147434,
+      "ops_value": 2.5000196329023403,
+      "difference": 6.18449603074363e-08
+     }
+    ]
+   },
+   "reaction_assemblies": [
+    {
+     "joints": [
+      "1"
+     ],
+     "nodes": 1,
+     "sap_force": [
+      8.531370054853937e-15,
+      -0.009907881844961653,
+      2.4999999999999973
+     ],
+     "ops_force": [
+      4.4769e-07,
+      -0.00990785,
+      2.5
+     ],
+     "sap_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ops_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sap_force_size": 2.500019633147436,
+     "ops_force_size": 2.5000196330212736,
+     "sap_moment_size": 0.0,
+     "ops_moment_size": 0.0,
+     "force_difference": 5.046448041125592e-11,
+     "moment_difference": null,
+     "force_vector_difference": 1.795270525145229e-07,
+     "force_vector_difference_absolute": 4.48821155967398e-07,
+     "force_cosine": 0.9999999999999838,
+     "moment_vector_difference": null,
+     "moment_vector_difference_absolute": 0.0,
+     "moment_cosine": null
+    },
+    {
+     "joints": [
+      "6"
+     ],
+     "nodes": 1,
+     "sap_force": [
+      0.0,
+      -0.009907881844960137,
+      2.4999999999999902
+     ],
+     "ops_force": [
+      0.0,
+      -0.00990796,
+      2.50001
+     ],
+     "sap_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ops_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sap_force_size": 2.5000196331474287,
+     "ops_force_size": 2.500029633378645,
+     "sap_moment_size": 0.0,
+     "ops_moment_size": 0.0,
+     "force_difference": 4.000061073062446e-06,
+     "moment_difference": null,
+     "force_vector_difference": 4.000090752525147e-06,
+     "force_vector_difference_absolute": 1.0000305415684341e-05,
+     "force_cosine": 0.9999999999999999,
+     "moment_vector_difference": null,
+     "moment_vector_difference_absolute": 0.0,
+     "moment_cosine": null
+    },
+    {
+     "joints": [
+      "7"
+     ],
+     "nodes": 1,
+     "sap_force": [
+      0.0,
+      0.009907881844960307,
+      2.4999999999999956
+     ],
+     "ops_force": [
+      0.0,
+      0.00990782,
+      2.5
+     ],
+     "sap_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ops_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sap_force_size": 2.500019633147434,
+     "ops_force_size": 2.5000196329023403,
+     "sap_moment_size": 0.0,
+     "ops_moment_size": 0.0,
+     "force_difference": 9.803671933012188e-11,
+     "moment_difference": null,
+     "force_vector_difference": 2.4737789850704387e-08,
+     "force_vector_difference_absolute": 6.18449603074363e-08,
+     "force_cosine": 0.9999999999999999,
+     "moment_vector_difference": null,
+     "moment_vector_difference_absolute": 0.0,
+     "moment_cosine": null
+    },
+    {
+     "joints": [
+      "12"
+     ],
+     "nodes": 1,
+     "sap_force": [
+      1.1678158440275865e-14,
+      0.009907881844963056,
+      2.4999999999999982
+     ],
+     "ops_force": [
+      -1.07649e-06,
+      0.00990782,
+      2.5
+     ],
+     "sap_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ops_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sap_force_size": 2.5000196331474367,
+     "ops_force_size": 2.500019632902572,
+     "sap_moment_size": 0.0,
+     "ops_moment_size": 0.0,
+     "force_difference": 9.794506003703289e-11,
+     "moment_difference": null,
+     "force_vector_difference": 4.313026378112318e-07,
+     "force_vector_difference_absolute": 1.0782650623563576e-06,
+     "force_cosine": 0.9999999999999071,
+     "moment_vector_difference": null,
+     "moment_vector_difference_absolute": 0.0,
+     "moment_cosine": null
+    }
+   ],
+   "reaction_balance": {
+    "sap_force": [
+     2.0209528495129803e-14,
+     1.573394192710964e-15,
+     9.999999999999982
+    ],
+    "ops_force": [
+     -6.287999999999999e-07,
+     -1.7000000000072513e-07,
+     10.00001
+    ],
+    "scale": 2.5000196331474367,
+    "force_vector_difference_absolute": 1.0021192035563959e-05,
+    "force_vector_difference": 4.0084453348662826e-06,
+    "max_component_difference": 3.999968594164736e-06,
+    "force_cosine": 0.9999999999999979
+   },
+   "inactive_reaction": {
+    "checked": false,
+    "dofs": []
+   },
+   "recipe": "direct",
+   "patterns": [
+    1
+   ],
+   "load_weights": {
+    "1": 1.0
+   }
+  },
+  {
+   "case": "LIVE",
+   "displacement": {
+    "nodes": 24,
+    "sap_peak": 0.0032510355413803197,
+    "sap_peak_node": "9",
+    "ops_peak": 0.0032510616590649298,
+    "ops_peak_node": 9,
+    "peak_difference": 8.03365090219547e-06,
+    "rms_difference": 6.177850475967552e-06,
+    "r2": 0.9999999999645499,
+    "r2_sse": 0.9999999999073506,
+    "signed_correlation": 0.999999999982275,
+    "cosine_similarity": 0.9999999999821774,
+    "rmse": 1.1595740366816667e-08,
+    "rmse_magnitude": 2.0084411466703836e-08,
+    "max_abs": 3.027735628529722e-08,
+    "worst_difference": 9.313142197283425e-06,
+    "worst_node": "22",
+    "worst_node_tag": 22,
+    "worst_sap": 0.003061500700079571,
+    "worst_ops": 0.003061525419029118,
+    "worst_sap_vector": [
+     0.0004931236749101485,
+     -3.350852622864545e-05,
+     -0.0030213395632568015,
+     1.5927017298169572e-05,
+     0.00021092295373058206,
+     5.839949646400092e-06
+    ],
+    "worst_ops_vector": [
+     0.0004931289654118135,
+     -3.3526227078633285e-05,
+     -0.0030213635509370868,
+     1.5933490359402387e-05,
+     0.00021092466516031244,
+     5.840953832359721e-06
+    ],
+    "per_node": [
+     {
+      "sap": "1",
+      "ops": 1,
+      "sap_value": 0.0,
+      "ops_value": 0.0,
+      "difference": 0.0
+     },
+     {
+      "sap": "10",
+      "ops": 10,
+      "sap_value": 0.0032267912515313566,
+      "ops_value": 0.0032268163389072213,
+      "difference": 2.519761625829759e-08
+     },
+     {
+      "sap": "11",
+      "ops": 11,
+      "sap_value": 0.0021770333693873836,
+      "ops_value": 0.002177046847161065,
+      "difference": 1.3514984789900251e-08
+     },
+     {
+      "sap": "12",
+      "ops": 12,
+      "sap_value": 0.0,
+      "ops_value": 0.0,
+      "difference": 0.0
+     },
+     {
+      "sap": "13",
+      "ops": 13,
+      "sap_value": 0.0010157170517838057,
+      "ops_value": 0.0010157232846789701,
+      "difference": 2.3021687300787672e-08
+     },
+     {
+      "sap": "14",
+      "ops": 14,
+      "sap_value": 0.0022746348054152334,
+      "ops_value": 0.0022746477858540297,
+      "difference": 2.3721893108581502e-08
+     },
+     {
+      "sap": "15",
+      "ops": 15,
+      "sap_value": 0.00306150070007957,
+      "ops_value": 0.0030615173897834184,
+      "difference": 2.4173726233835982e-08
+     },
+     {
+      "sap": "16",
+      "ops": 16,
+      "sap_value": 0.0030295828360134202,
+      "ops_value": 0.003029599639707043,
+      "difference": 2.3181123834102225e-08
+     },
+     {
+      "sap": "17",
+      "ops": 17,
+      "sap_value": 0.0021775346491036576,
+      "ops_value": 0.0021775444641942026,
+      "difference": 1.903551610012073e-08
+     },
+     {
+      "sap": "18",
+      "ops": 18,
+      "sap_value": 0.0006063133243863198,
+      "ops_value": 0.0006063148339509703,
+      "difference": 1.850229125563651e-08
+     },
+     {
+      "sap": "19",
+      "ops": 19,
+      "sap_value": 0.0006063133243863213,
+      "ops_value": 0.0006063181810634023,
+      "difference": 1.9014544006543964e-08
+     },
+     {
+      "sap": "2",
+      "ops": 2,
+      "sap_value": 0.0021770333693873836,
+      "ops_value": 0.002177044962000805,
+      "difference": 1.1665914496206273e-08
+     },
+     {
+      "sap": "20",
+      "ops": 20,
+      "sap_value": 0.0021775346491036615,
+      "ops_value": 0.0021775526460137934,
+      "difference": 2.423051014624887e-08
+     },
+     {
+      "sap": "21",
+      "ops": 21,
+      "sap_value": 0.003029582836013423,
+      "ops_value": 0.0030296083057603316,
+      "difference": 3.0037429363128385e-08
+     },
+     {
+      "sap": "22",
+      "ops": 22,
+      "sap_value": 0.003061500700079571,
+      "ops_value": 0.003061525419029118,
+      "difference": 3.027735628529722e-08
+     },
+     {
+      "sap": "23",
+      "ops": 23,
+      "sap_value": 0.0022746348054152356,
+      "ops_value": 0.002274650458844109,
+      "difference": 2.529678501932666e-08
+     },
+     {
+      "sap": "24",
+      "ops": 24,
+      "sap_value": 0.0010157170517838085,
+      "ops_value": 0.0010157249134227736,
+      "difference": 2.3519068144487246e-08
+     },
+     {
+      "sap": "3",
+      "ops": 3,
+      "sap_value": 0.003226791251531357,
+      "ops_value": 0.00322680828999105,
+      "difference": 1.7246009020899645e-08
+     },
+     {
+      "sap": "4",
+      "ops": 4,
+      "sap_value": 0.003251035541380318,
+      "ops_value": 0.0032510535294986297,
+      "difference": 1.8249930379824372e-08
+     },
+     {
+      "sap": "5",
+      "ops": 5,
+      "sap_value": 0.002289893284603875,
+      "ops_value": 0.0022899037660829742,
+      "difference": 1.0892583945148873e-08
+     },
+     {
+      "sap": "6",
+      "ops": 6,
+      "sap_value": 0.0007139326023481535,
+      "ops_value": 0.0007139381719408368,
+      "difference": 5.5695926833194964e-09
+     },
+     {
+      "sap": "7",
+      "ops": 7,
+      "sap_value": 0.0007139326023481542,
+      "ops_value": 0.0007139390615526731,
+      "difference": 6.459204518905609e-09
+     },
+     {
+      "sap": "8",
+      "ops": 8,
+      "sap_value": 0.002289893284603878,
+      "ops_value": 0.0022899115284887284,
+      "difference": 1.8341492820444576e-08
+     },
+     {
+      "sap": "9",
+      "ops": 9,
+      "sap_value": 0.0032510355413803197,
+      "ops_value": 0.0032510616590649298,
+      "difference": 2.625637432661149e-08
+     }
+    ]
+   },
+   "reaction": {
+    "nodes": 4,
+    "sap_peak": 6.2500490828685935,
+    "sap_peak_node": "1",
+    "ops_peak": 6.250089082536191,
+    "ops_peak_node": 7,
+    "peak_difference": 6.399896555588875e-06,
+    "rms_difference": 4.6927926184178645e-06,
+    "r2": 0.999999999996843,
+    "r2_sse": 0.9999999999735734,
+    "signed_correlation": 0.9999999999984215,
+    "cosine_similarity": 0.9999999999986673,
+    "rmse": 1.1973997558981124e-05,
+    "rmse_magnitude": 2.9330184200835078e-05,
+    "max_abs": 4.000000027951271e-05,
+    "worst_difference": 6.399949784258951e-06,
+    "worst_node": "7",
+    "worst_node_tag": 7,
+    "worst_sap": 6.250049082868584,
+    "worst_ops": 6.250089082536191,
+    "worst_sap_vector": [
+     0.0,
+     0.024769704612400557,
+     6.249999999999987,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "worst_ops_vector": [
+     0.0,
+     0.0247697,
+     6.25004,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "per_node": [
+     {
+      "sap": "1",
+      "ops": 1,
+      "sap_value": 6.2500490828685935,
+      "ops_value": 6.2500690767598055,
+      "difference": 2.32419393309938e-05
+     },
+     {
+      "sap": "12",
+      "ops": 12,
+      "sap_value": 6.250049082868589,
+      "ops_value": 6.250079081029537,
+      "difference": 3.0011576475519587e-05
+     },
+     {
+      "sap": "6",
+      "ops": 6,
+      "sap_value": 6.250049082868574,
+      "ops_value": 6.25006908427851,
+      "difference": 2.0003907924380394e-05
+     },
+     {
+      "sap": "7",
+      "ops": 7,
+      "sap_value": 6.250049082868584,
+      "ops_value": 6.250089082536191,
+      "difference": 4.000000027951271e-05
+     }
+    ]
+   },
+   "reaction_assemblies": [
+    {
+     "joints": [
+      "1"
+     ],
+     "nodes": 1,
+     "sap_force": [
+      1.9519108551691033e-14,
+      -0.02476970461240368,
+      6.249999999999997
+     ],
+     "ops_force": [
+      -1.17441e-05,
+      -0.0247682,
+      6.25002
+     ],
+     "sap_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ops_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sap_force_size": 6.250049082868594,
+     "ops_force_size": 6.2500690767598055,
+     "sap_moment_size": 0.0,
+     "ops_moment_size": 0.0,
+     "force_difference": 3.198997471220533e-06,
+     "moment_difference": null,
+     "force_vector_difference": 3.7186810891933687e-06,
+     "force_vector_difference_absolute": 2.32419393309938e-05,
+     "force_cosine": 0.9999999999982023,
+     "moment_vector_difference": null,
+     "moment_vector_difference_absolute": 0.0,
+     "moment_cosine": null
+    },
+    {
+     "joints": [
+      "6"
+     ],
+     "nodes": 1,
+     "sap_force": [
+      0.0,
+      -0.024769704612400714,
+      6.249999999999978
+     ],
+     "ops_force": [
+      0.0,
+      -0.0247701,
+      6.25002
+     ],
+     "sap_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ops_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sap_force_size": 6.250049082868574,
+     "ops_force_size": 6.25006908427851,
+     "sap_moment_size": 0.0,
+     "ops_moment_size": 0.0,
+     "force_difference": 3.2002004578048576e-06,
+     "moment_difference": null,
+     "force_vector_difference": 3.200600132759155e-06,
+     "force_vector_difference_absolute": 2.0003907924380394e-05,
+     "force_cosine": 0.9999999999999988,
+     "moment_vector_difference": null,
+     "moment_vector_difference_absolute": 0.0,
+     "moment_cosine": null
+    },
+    {
+     "joints": [
+      "7"
+     ],
+     "nodes": 1,
+     "sap_force": [
+      0.0,
+      0.024769704612400557,
+      6.249999999999987
+     ],
+     "ops_force": [
+      0.0,
+      0.0247697,
+      6.25004
+     ],
+     "sap_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ops_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sap_force_size": 6.250049082868583,
+     "ops_force_size": 6.250089082536191,
+     "sap_moment_size": 0.0,
+     "ops_moment_size": 0.0,
+     "force_difference": 6.399896557294175e-06,
+     "moment_difference": null,
+     "force_vector_difference": 6.399949784258962e-06,
+     "force_vector_difference_absolute": 4.000000027951271e-05,
+     "force_cosine": 0.9999999999999997,
+     "moment_vector_difference": null,
+     "moment_vector_difference_absolute": 0.0,
+     "moment_cosine": null
+    },
+    {
+     "joints": [
+      "12"
+     ],
+     "nodes": 1,
+     "sap_force": [
+      2.9580504712356515e-14,
+      0.024769704612407836,
+      6.249999999999993
+     ],
+     "ops_force": [
+      7.28705e-07,
+      0.0247693,
+      6.25003
+     ],
+     "sap_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ops_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sap_force_size": 6.25004908286859,
+     "ops_force_size": 6.250079081029536,
+     "sap_moment_size": 0.0,
+     "ops_moment_size": 0.0,
+     "force_difference": 4.79966805838749e-06,
+     "moment_difference": null,
+     "force_vector_difference": 4.801814526190113e-06,
+     "force_vector_difference_absolute": 3.0011576475519587e-05,
+     "force_cosine": 0.9999999999999897,
+     "moment_vector_difference": null,
+     "moment_vector_difference_absolute": 0.0,
+     "moment_cosine": null
+    }
+   ],
+   "reaction_balance": {
+    "sap_force": [
+     4.909961326404755e-14,
+     4.000272335602517e-15,
+     24.999999999999954
+    ],
+    "ops_force": [
+     -1.1015395e-05,
+     6.999999999993123e-07,
+     25.00011
+    ],
+    "scale": 6.250049082868594,
+    "force_vector_difference_absolute": 0.00011055238096987477,
+    "force_vector_difference": 1.768824204483437e-05,
+    "max_component_difference": 1.759986179101921e-05,
+    "force_cosine": 0.9999999999999025
+   },
+   "inactive_reaction": {
+    "checked": false,
+    "dofs": []
+   },
+   "recipe": "direct",
+   "patterns": [
+    2
+   ],
+   "load_weights": {
+    "2": 1.0
+   }
+  },
+  {
+   "case": "WIND",
+   "displacement": {
+    "nodes": 24,
+    "sap_peak": 0.1113072296360994,
+    "sap_peak_node": "24",
+    "ops_peak": 0.1113272007737373,
+    "ops_peak_node": 24,
+    "peak_difference": 0.00017942354421349846,
+    "rms_difference": 0.00010708027283784043,
+    "r2": 0.9999999994855671,
+    "r2_sse": 0.999999970853526,
+    "signed_correlation": 0.9999999997427835,
+    "cosine_similarity": 0.9999999997890531,
+    "rmse": 6.881327306435677e-06,
+    "rmse_magnitude": 1.1918808518257682e-05,
+    "max_abs": 1.997248272055013e-05,
+    "worst_difference": 0.00017943562862760007,
+    "worst_node": "24",
+    "worst_node_tag": 24,
+    "worst_sap": 0.1113072296360994,
+    "worst_ops": 0.1113272007737373,
+    "worst_sap_vector": [
+     -0.0009580732381243449,
+     0.11129522879172933,
+     0.0013242028282617546,
+     -0.014548126561965186,
+     -0.0030655032297432403,
+     -0.0031024792019220928
+    ],
+    "worst_ops_vector": [
+     -0.0009584624405390886,
+     0.11131519686573524,
+     0.0013243596976265893,
+     -0.014550593489160938,
+     -0.003066080457194337,
+     -0.0031034708562472047
+    ],
+    "per_node": [
+     {
+      "sap": "1",
+      "ops": 1,
+      "sap_value": 0.0,
+      "ops_value": 0.0,
+      "difference": 0.0
+     },
+     {
+      "sap": "10",
+      "ops": 10,
+      "sap_value": 0.012948444593061891,
+      "ops_value": 0.012949661664748225,
+      "difference": 1.2557917842658906e-06
+     },
+     {
+      "sap": "11",
+      "ops": 11,
+      "sap_value": 0.007081124728232212,
+      "ops_value": 0.0070818748837413095,
+      "difference": 7.792906637769619e-07
+     },
+     {
+      "sap": "12",
+      "ops": 12,
+      "sap_value": 0.0,
+      "ops_value": 0.0,
+      "difference": 0.0
+     },
+     {
+      "sap": "13",
+      "ops": 13,
+      "sap_value": 0.11129897585966284,
+      "ops_value": 0.11131894005120264,
+      "difference": 1.9965460050134292e-05
+     },
+     {
+      "sap": "14",
+      "ops": 14,
+      "sap_value": 0.10852304681313985,
+      "ops_value": 0.10854158334137241,
+      "difference": 1.8538875807273053e-05
+     },
+     {
+      "sap": "15",
+      "ops": 15,
+      "sap_value": 0.10715365830881032,
+      "ops_value": 0.10717092376091548,
+      "difference": 1.7268617906920598e-05
+     },
+     {
+      "sap": "16",
+      "ops": 16,
+      "sap_value": 0.10714868232402339,
+      "ops_value": 0.107164614733143,
+      "difference": 1.593565697493075e-05
+     },
+     {
+      "sap": "17",
+      "ops": 17,
+      "sap_value": 0.10842690852114416,
+      "ops_value": 0.1084416148703137,
+      "difference": 1.4710264116210086e-05
+     },
+     {
+      "sap": "18",
+      "ops": 18,
+      "sap_value": 0.11103077482872997,
+      "ops_value": 0.11104449776159421,
+      "difference": 1.3726625031786753e-05
+     },
+     {
+      "sap": "19",
+      "ops": 19,
+      "sap_value": 0.11103903203226212,
+      "ops_value": 0.11105275953128832,
+      "difference": 1.3731261388136817e-05
+     },
+     {
+      "sap": "2",
+      "ops": 2,
+      "sap_value": 0.007075601617465767,
+      "ops_value": 0.007076328089018689,
+      "difference": 7.488195539565676e-07
+     },
+     {
+      "sap": "20",
+      "ops": 20,
+      "sap_value": 0.10843330332168698,
+      "ops_value": 0.10844802105048693,
+      "difference": 1.4721931903509627e-05
+     },
+     {
+      "sap": "21",
+      "ops": 21,
+      "sap_value": 0.10716188988353813,
+      "ops_value": 0.10717782288620221,
+      "difference": 1.5936229561224967e-05
+     },
+     {
+      "sap": "22",
+      "ops": 22,
+      "sap_value": 0.10716685066189327,
+      "ops_value": 0.10718411257200214,
+      "difference": 1.7264684140952212e-05
+     },
+     {
+      "sap": "23",
+      "ops": 23,
+      "sap_value": 0.10852943676272021,
+      "ops_value": 0.10854796820572812,
+      "difference": 1.8533620509720653e-05
+     },
+     {
+      "sap": "24",
+      "ops": 24,
+      "sap_value": 0.1113072296360994,
+      "ops_value": 0.1113272007737373,
+      "difference": 1.997248272055013e-05
+     },
+     {
+      "sap": "3",
+      "ops": 3,
+      "sap_value": 0.012944644353092742,
+      "ops_value": 0.01294582920513277,
+      "difference": 1.2114571625113906e-06
+     },
+     {
+      "sap": "4",
+      "ops": 4,
+      "sap_value": 0.014567444613351539,
+      "ops_value": 0.014568812572557134,
+      "difference": 1.423362606140379e-06
+     },
+     {
+      "sap": "5",
+      "ops": 5,
+      "sap_value": 0.010065742174477175,
+      "ops_value": 0.01006667024174729,
+      "difference": 9.736912715474879e-07
+     },
+     {
+      "sap": "6",
+      "ops": 6,
+      "sap_value": 0.0021172054792633578,
+      "ops_value": 0.002117366445003547,
+      "difference": 1.609657401891243e-07
+     },
+     {
+      "sap": "7",
+      "ops": 7,
+      "sap_value": 0.0021162781670161063,
+      "ops_value": 0.002116455958182779,
+      "difference": 1.7779116667261674e-07
+     },
+     {
+      "sap": "8",
+      "ops": 8,
+      "sap_value": 0.010070180192385945,
+      "ops_value": 0.010071128671641328,
+      "difference": 1.004534269838106e-06
+     },
+     {
+      "sap": "9",
+      "ops": 9,
+      "sap_value": 0.014570815038566219,
+      "ops_value": 0.014572213213692668,
+      "difference": 1.4683176039626548e-06
+     }
+    ]
+   },
+   "reaction": {
+    "nodes": 4,
+    "sap_peak": 32.442104289352336,
+    "sap_peak_node": "1",
+    "ops_peak": 32.44498545942192,
+    "ops_peak_node": 1,
+    "peak_difference": 8.880959274059949e-05,
+    "rms_difference": 8.739414139249161e-05,
+    "r2": 0.9999999980234602,
+    "r2_sse": 0.9999999869399924,
+    "signed_correlation": 0.9999999990117301,
+    "cosine_similarity": 0.9999999990145683,
+    "rmse": 0.0011574859040283743,
+    "rmse_magnitude": 0.0028352498493336166,
+    "max_abs": 0.002978612751375982,
+    "worst_difference": 9.181317971268523e-05,
+    "worst_node": "12",
+    "worst_node_tag": 12,
+    "worst_sap": 32.43133248007906,
+    "worst_ops": 32.434256907795806,
+    "worst_sap_vector": [
+     -28.691357930093936,
+     -6.63835448332391,
+     -13.584165646604863,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "worst_ops_vector": [
+     -28.6937,
+     -6.63897,
+     -13.5859,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "per_node": [
+     {
+      "sap": "1",
+      "ops": 1,
+      "sap_value": 32.442104289352336,
+      "ops_value": 32.44498545942192,
+      "difference": 0.002920086704713771
+     },
+     {
+      "sap": "12",
+      "ops": 12,
+      "sap_value": 32.43133248007906,
+      "ops_value": 32.434256907795806,
+      "difference": 0.002978612751375982
+     },
+     {
+      "sap": "6",
+      "ops": 6,
+      "sap_value": 13.718876971644534,
+      "ops_value": 13.721443941469861,
+      "difference": 0.002665759043513633
+     },
+     {
+      "sap": "7",
+      "ops": 7,
+      "sap_value": 13.704365014235899,
+      "ops_value": 13.707029880232989,
+      "difference": 0.0027657287048452055
+     }
+    ]
+   },
+   "reaction_assemblies": [
+    {
+     "joints": [
+      "1"
+     ],
+     "nodes": 1,
+     "sap_force": [
+      28.69135793009427,
+      -6.690781309684829,
+      13.584165646604943
+     ],
+     "ops_force": [
+      28.6937,
+      -6.69139,
+      13.5858
+     ],
+     "sap_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ops_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sap_force_size": 32.442104289352336,
+     "ops_force_size": 32.44498545942192,
+     "sap_moment_size": 0.0,
+     "ops_moment_size": 0.0,
+     "force_difference": 8.880959274059949e-05,
+     "moment_difference": null,
+     "force_vector_difference": 9.000916459269747e-05,
+     "force_vector_difference_absolute": 0.002920086704713771,
+     "force_cosine": 0.9999999998927567,
+     "moment_vector_difference": null,
+     "moment_vector_difference_absolute": 0.0,
+     "moment_cosine": null
+    },
+    {
+     "joints": [
+      "6"
+     ],
+     "nodes": 1,
+     "sap_force": [
+      0.0,
+      -3.8216455166752823,
+      13.175834353390847
+     ],
+     "ops_force": [
+      0.0,
+      -3.82167,
+      13.1785
+     ],
+     "sap_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ops_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sap_force_size": 13.718876971644534,
+     "ops_force_size": 13.721443941469863,
+     "sap_moment_size": 0.0,
+     "ops_moment_size": 0.0,
+     "force_difference": 0.0001871122418135886,
+     "moment_difference": null,
+     "force_vector_difference": 0.00019431321157143363,
+     "force_vector_difference_absolute": 0.002665759043513633,
+     "force_cosine": 0.9999999986269402,
+     "moment_vector_difference": null,
+     "moment_vector_difference_absolute": 0.0,
+     "moment_cosine": null
+    },
+    {
+     "joints": [
+      "7"
+     ],
+     "nodes": 1,
+     "sap_force": [
+      0.0,
+      -3.769218690314426,
+      -13.175834353390957
+     ],
+     "ops_force": [
+      0.0,
+      -3.76924,
+      -13.1786
+     ],
+     "sap_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ops_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sap_force_size": 13.704365014235899,
+     "ops_force_size": 13.707029880232989,
+     "sap_moment_size": 0.0,
+     "ops_moment_size": 0.0,
+     "force_difference": 0.00019445381047002435,
+     "moment_difference": null,
+     "force_vector_difference": 0.0002018137069446272,
+     "force_vector_difference_absolute": 0.0027657287048452055,
+     "force_cosine": 0.9999999985420396,
+     "moment_vector_difference": null,
+     "moment_vector_difference_absolute": 0.0,
+     "moment_cosine": null
+    },
+    {
+     "joints": [
+      "12"
+     ],
+     "nodes": 1,
+     "sap_force": [
+      -28.691357930093936,
+      -6.63835448332391,
+      -13.584165646604863
+     ],
+     "ops_force": [
+      -28.6937,
+      -6.63897,
+      -13.5859
+     ],
+     "sap_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ops_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sap_force_size": 32.43133248007906,
+     "ops_force_size": 32.434256907795806,
+     "sap_moment_size": 0.0,
+     "ops_moment_size": 0.0,
+     "force_difference": 9.017291283192289e-05,
+     "moment_difference": null,
+     "force_vector_difference": 9.184367473046613e-05,
+     "force_vector_difference_absolute": 0.002978612751375982,
+     "force_cosine": 0.9999999998479605,
+     "moment_vector_difference": null,
+     "moment_vector_difference_absolute": 0.0,
+     "moment_cosine": null
+    }
+   ],
+   "reaction_balance": {
+    "sap_force": [
+     3.339550858072471e-13,
+     -20.91999999999845,
+     -3.019806626980426e-14
+    ],
+    "ops_force": [
+     0.0,
+     -20.92127,
+     -0.00019999999999953388
+    ],
+    "scale": 32.442104289352336,
+    "force_vector_difference_absolute": 0.0012856515872997493,
+    "force_vector_difference": 3.9629105924602636e-05,
+    "max_component_difference": 3.9146659237127914e-05,
+    "force_cosine": 0.9999999999543066
+   },
+   "inactive_reaction": {
+    "checked": false,
+    "dofs": []
+   },
+   "recipe": "direct",
+   "patterns": [
+    3
+   ],
+   "load_weights": {
+    "3": 1.0
+   }
+  },
+  {
+   "case": "1.2D+1.2L+1.2W",
+   "displacement": {
+    "nodes": 24,
+    "sap_peak": 0.13361486585649218,
+    "sap_peak_node": "13",
+    "ops_peak": 0.13363880200622733,
+    "ops_peak_node": 13,
+    "peak_difference": 0.00017914286394488118,
+    "rms_difference": 0.00010695075064037647,
+    "r2": 0.9999999994458899,
+    "r2_sse": 0.9999999714288756,
+    "signed_correlation": 0.999999999722945,
+    "cosine_similarity": 0.9999999997698067,
+    "rmse": 8.250456705783893e-06,
+    "rmse_magnitude": 1.4290210200065048e-05,
+    "max_abs": 2.394572993586845e-05,
+    "worst_difference": 0.0001792145640559722,
+    "worst_node": "24",
+    "worst_node_tag": 24,
+    "worst_sap": 0.13353425564519994,
+    "worst_ops": 0.1335581960340489,
+    "worst_sap_vector": [
+     0.00023134252606343744,
+     0.13353276509162545,
+     0.000586990918173415,
+     -0.017464396195288837,
+     -0.0022523442416205724,
+     -0.003694709460676659
+    ],
+    "worst_ops_vector": [
+     0.0002308845451112992,
+     0.13355670572722148,
+     0.0005871758583464151,
+     -0.01746735438764961,
+     -0.002253029810546603,
+     -0.003695898230463532
+    ],
+    "per_node": [
+     {
+      "sap": "1",
+      "ops": 1,
+      "sap_value": 0.0,
+      "ops_value": 0.0,
+      "difference": 0.0
+     },
+     {
+      "sap": "10",
+      "ops": 10,
+      "sap_value": 0.01374071378038166,
+      "ops_value": 0.013741949742218389,
+      "difference": 1.4837349686668308e-06
+     },
+     {
+      "sap": "11",
+      "ops": 11,
+      "sap_value": 0.006767829780095328,
+      "ops_value": 0.00676853853972052,
+      "difference": 9.218565388872133e-07
+     },
+     {
+      "sap": "12",
+      "ops": 12,
+      "sap_value": 0.0,
+      "ops_value": 0.0,
+      "difference": 0.0
+     },
+     {
+      "sap": "13",
+      "ops": 13,
+      "sap_value": 0.13361486585649218,
+      "ops_value": 0.13363880200622733,
+      "difference": 2.3937849226074365e-05
+     },
+     {
+      "sap": "14",
+      "ops": 14,
+      "sap_value": 0.13049180122605308,
+      "ops_value": 0.13051401476775795,
+      "difference": 2.2228417659053245e-05
+     },
+     {
+      "sap": "15",
+      "ops": 15,
+      "sap_value": 0.129050688518805,
+      "ops_value": 0.1290713699434627,
+      "difference": 2.070725906618804e-05
+     },
+     {
+      "sap": "16",
+      "ops": 16,
+      "sap_value": 0.12904935424989225,
+      "ops_value": 0.12906844389315417,
+      "difference": 1.9109791583277784e-05
+     },
+     {
+      "sap": "17",
+      "ops": 17,
+      "sap_value": 0.13036711310555474,
+      "ops_value": 0.1303847426917565,
+      "difference": 1.763861800435026e-05
+     },
+     {
+      "sap": "18",
+      "ops": 18,
+      "sap_value": 0.13327531313793706,
+      "ops_value": 0.13329176445822474,
+      "difference": 1.6455651388192115e-05
+     },
+     {
+      "sap": "19",
+      "ops": 19,
+      "sap_value": 0.1332162178440776,
+      "ops_value": 0.1332326729986833,
+      "difference": 1.6460768781264704e-05
+     },
+     {
+      "sap": "2",
+      "ops": 2,
+      "sap_value": 0.011188942429611768,
+      "ops_value": 0.01118985252311491,
+      "difference": 9.101508871157267e-07
+     },
+     {
+      "sap": "20",
+      "ops": 20,
+      "sap_value": 0.12996746008271992,
+      "ops_value": 0.12998509557592444,
+      "difference": 1.76502618448645e-05
+     },
+     {
+      "sap": "21",
+      "ops": 21,
+      "sap_value": 0.12832331864868557,
+      "ops_value": 0.12834240704749847,
+      "difference": 1.9106417760478046e-05
+     },
+     {
+      "sap": "22",
+      "ops": 22,
+      "sap_value": 0.12833817394105262,
+      "ops_value": 0.12835885805981664,
+      "difference": 2.0699018816726456e-05
+     },
+     {
+      "sap": "23",
+      "ops": 23,
+      "sap_value": 0.1300826905867267,
+      "ops_value": 0.1301049010550692,
+      "difference": 2.222034032635441e-05
+     },
+     {
+      "sap": "24",
+      "ops": 24,
+      "sap_value": 0.13353425564519994,
+      "ops_value": 0.1335581960340489,
+      "difference": 2.394572993586845e-05
+     },
+     {
+      "sap": "3",
+      "ops": 3,
+      "sap_value": 0.018777197275171378,
+      "ops_value": 0.018778663509763687,
+      "difference": 1.4670971595638377e-06
+     },
+     {
+      "sap": "4",
+      "ops": 4,
+      "sap_value": 0.02051891988117494,
+      "ops_value": 0.020520639753093428,
+      "difference": 1.7231358959228987e-06
+     },
+     {
+      "sap": "5",
+      "ops": 5,
+      "sap_value": 0.014334752381595123,
+      "ops_value": 0.014335925198129802,
+      "difference": 1.1783949154466548e-06
+     },
+     {
+      "sap": "6",
+      "ops": 6,
+      "sap_value": 0.003740053347060927,
+      "ops_value": 0.003740254032487579,
+      "difference": 2.006854266521814e-07
+     },
+     {
+      "sap": "7",
+      "ops": 7,
+      "sap_value": 0.0013401270284744287,
+      "ops_value": 0.0013403320308509358,
+      "difference": 2.050023765070609e-07
+     },
+     {
+      "sap": "8",
+      "ops": 8,
+      "sap_value": 0.010769803329386065,
+      "ops_value": 0.010770756462986128,
+      "difference": 1.1873833413537763e-06
+     },
+     {
+      "sap": "9",
+      "ops": 9,
+      "sap_value": 0.01580609479658153,
+      "ops_value": 0.015807518132746258,
+      "difference": 1.7374166968303323e-06
+     }
+    ]
+   },
+   "reaction": {
+    "nodes": 4,
+    "sap_peak": 44.3714628134764,
+    "sap_peak_node": "1",
+    "ops_peak": 44.374964687758826,
+    "ops_peak_node": 1,
+    "peak_difference": 7.892176773951619e-05,
+    "rms_difference": 7.650024264060939e-05,
+    "r2": 0.9999999972364588,
+    "r2_sse": 0.9999999884800285,
+    "signed_correlation": 0.9999999986182294,
+    "cosine_similarity": 0.9999999985689336,
+    "rmse": 0.0013857692940134048,
+    "rmse_magnitude": 0.003394427671549721,
+    "max_abs": 0.0035539406230812895,
+    "worst_difference": 8.009518726080617e-05,
+    "worst_node": "12",
+    "worst_node_tag": 12,
+    "worst_sap": 35.802894929584824,
+    "worst_ops": 35.80609303401143,
+    "worst_sap_vector": [
+     -34.42962951611267,
+     -7.924412276239847,
+     -5.800998775925844,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "worst_ops_vector": [
+     -34.432440417342,
+     -7.925151455999999,
+     -5.803044000000002,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "per_node": [
+     {
+      "sap": "1",
+      "ops": 1,
+      "sap_value": 44.3714628134764,
+      "ops_value": 44.374964687758826,
+      "difference": 0.0035063881008141513
+     },
+     {
+      "sap": "12",
+      "ops": 12,
+      "sap_value": 35.802894929584824,
+      "ops_value": 35.80609303401143,
+      "difference": 0.0035539406230812895
+     },
+     {
+      "sap": "6",
+      "ops": 6,
+      "sap_value": 26.714852677004338,
+      "ops_value": 26.718043745414874,
+      "difference": 0.003234914561631726
+     },
+     {
+      "sap": "7",
+      "ops": 7,
+      "sap_value": 6.949109443034931,
+      "ops_value": 6.9516260580167994,
+      "difference": 0.0032708765159440616
+     }
+    ]
+   },
+   "reaction_assemblies": [
+    {
+     "joints": [
+      "1"
+     ],
+     "nodes": 1,
+     "sap_force": [
+      34.42962951611316,
+      -8.070550675370633,
+      26.800998775925923
+     ],
+     "ops_force": [
+      34.432426444308,
+      -8.071279259999999,
+      26.802984
+     ],
+     "sap_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ops_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sap_force_size": 44.3714628134764,
+     "ops_force_size": 44.374964687758826,
+     "sap_moment_size": 0.0,
+     "ops_moment_size": 0.0,
+     "force_difference": 7.892176773951619e-05,
+     "moment_difference": null,
+     "force_vector_difference": 7.902349569933941e-05,
+     "force_vector_difference_absolute": 0.003506388100814151,
+     "force_cosine": 0.9999999999919669,
+     "moment_vector_difference": null,
+     "moment_vector_difference_absolute": 0.0,
+     "moment_cosine": null
+    },
+    {
+     "joints": [
+      "6"
+     ],
+     "nodes": 1,
+     "sap_force": [
+      0.0,
+      -4.627587723759172,
+      26.311001224068978
+     ],
+     "ops_force": [
+      0.0,
+      -4.627617672,
+      26.314236
+     ],
+     "sap_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ops_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sap_force_size": 26.714852677004338,
+     "ops_force_size": 26.71804374541487,
+     "sap_moment_size": 0.0,
+     "ops_moment_size": 0.0,
+     "force_difference": 0.0001194492235879039,
+     "moment_difference": null,
+     "force_vector_difference": 0.00012109048852873825,
+     "force_vector_difference_absolute": 0.003234914561631726,
+     "force_cosine": 0.999999999802629,
+     "moment_vector_difference": null,
+     "moment_vector_difference_absolute": 0.0,
+     "moment_cosine": null
+    },
+    {
+     "joints": [
+      "7"
+     ],
+     "nodes": 1,
+     "sap_force": [
+      0.0,
+      -4.4814493246284774,
+      -5.3110012240691695
+     ],
+     "ops_force": [
+      0.0,
+      -4.481474975999999,
+      -5.314271999999999
+     ],
+     "sap_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ops_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sap_force_size": 6.949109443034931,
+     "ops_force_size": 6.9516260580167994,
+     "sap_moment_size": 0.0,
+     "ops_moment_size": 0.0,
+     "force_difference": 0.0003621492800621314,
+     "moment_difference": null,
+     "force_vector_difference": 0.0004706900276585009,
+     "force_vector_difference_absolute": 0.0032708765159440616,
+     "force_cosine": 0.9999999548178621,
+     "moment_vector_difference": null,
+     "moment_vector_difference_absolute": 0.0,
+     "moment_cosine": null
+    },
+    {
+     "joints": [
+      "12"
+     ],
+     "nodes": 1,
+     "sap_force": [
+      -34.42962951611267,
+      -7.924412276239847,
+      -5.800998775925844
+     ],
+     "ops_force": [
+      -34.432440417342,
+      -7.925151455999999,
+      -5.803044000000002
+     ],
+     "sap_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ops_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sap_force_size": 35.802894929584824,
+     "ops_force_size": 35.80609303401143,
+     "sap_moment_size": 0.0,
+     "ops_moment_size": 0.0,
+     "force_difference": 8.932530268568525e-05,
+     "moment_difference": null,
+     "force_vector_difference": 9.926405755933942e-05,
+     "force_vector_difference_absolute": 0.0035539406230812895,
+     "force_cosine": 0.9999999990629121,
+     "moment_vector_difference": null,
+     "moment_vector_difference_absolute": 0.0,
+     "moment_cosine": null
+    }
+   ],
+   "reaction_balance": {
+    "sap_force": [
+     4.902744876744691e-13,
+     -25.10399999999813,
+     41.999999999999886
+    ],
+    "ops_force": [
+     -1.3973034000969164e-05,
+     -25.105523364,
+     41.999904
+    ],
+    "scale": 44.3714628134764,
+    "force_vector_difference_absolute": 0.001526449844528808,
+    "force_vector_difference": 3.440161193119822e-05,
+    "max_component_difference": 3.433206627135541e-05,
+    "force_cosine": 0.9999999996154959
+   },
+   "inactive_reaction": {
+    "checked": false,
+    "dofs": []
+   },
+   "recipe": "combination",
+   "patterns": [
+    1,
+    2,
+    3
+   ],
+   "load_weights": {
+    "1": 1.2,
+    "2": 1.2,
+    "3": 1.2
+   }
+  },
+  {
+   "case": "1.4D+1.4W",
+   "displacement": {
+    "nodes": 24,
+    "sap_peak": 0.15583467212465366,
+    "sap_peak_node": "13",
+    "ops_peak": 0.15586262889954575,
+    "ops_peak_node": 13,
+    "peak_difference": 0.0001794002227548417,
+    "rms_difference": 0.00010710309949863698,
+    "r2": 0.9999999994807813,
+    "r2_sse": 0.9999999709813744,
+    "signed_correlation": 0.9999999997403907,
+    "cosine_similarity": 0.999999999787035,
+    "rmse": 9.636193303896795e-06,
+    "rmse_magnitude": 1.6690376393904252e-05,
+    "max_abs": 2.796797645247823e-05,
+    "worst_difference": 0.0001794721038082358,
+    "worst_node": "24",
+    "worst_node_tag": 24,
+    "worst_sap": 0.1558160537721685,
+    "worst_ops": 0.15584401903219566,
+    "worst_sap_vector": [
+     -0.0008809590627698659,
+     0.1558061504889378,
+     0.0015198664676528927,
+     -0.020369591960394798,
+     -0.0038162846436167637,
+     -0.004334049022147645
+    ],
+    "worst_ops_vector": [
+     -0.0008815034095996286,
+     0.15583411230200647,
+     0.0015200864751267762,
+     -0.020373046856028094,
+     -0.003817092778306217,
+     -0.004335438018550721
+    ],
+    "per_node": [
+     {
+      "sap": "1",
+      "ops": 1,
+      "sap_value": 0.0,
+      "ops_value": 0.0,
+      "difference": 0.0
+     },
+     {
+      "sap": "10",
+      "ops": 10,
+      "sap_value": 0.017320190008954958,
+      "ops_value": 0.017321847181360928,
+      "difference": 1.7573364789636572e-06
+     },
+     {
+      "sap": "11",
+      "ops": 11,
+      "sap_value": 0.00918128479640546,
+      "ops_value": 0.009182300038427446,
+      "difference": 1.0918005534832891e-06
+     },
+     {
+      "sap": "12",
+      "ops": 12,
+      "sap_value": 0.0,
+      "ops_value": 0.0,
+      "difference": 0.0
+     },
+     {
+      "sap": "13",
+      "ops": 13,
+      "sap_value": 0.15583467212465366,
+      "ops_value": 0.15586262889954575,
+      "difference": 2.795816785191596e-05
+     },
+     {
+      "sap": "14",
+      "ops": 14,
+      "sap_value": 0.15200703545774696,
+      "ops_value": 0.15203299015754415,
+      "difference": 2.5959931410681153e-05
+     },
+     {
+      "sap": "15",
+      "ops": 15,
+      "sap_value": 0.15014628722394985,
+      "ops_value": 0.15017046035285994,
+      "difference": 2.418133834194855e-05
+     },
+     {
+      "sap": "16",
+      "ops": 16,
+      "sap_value": 0.1501413772189011,
+      "ops_value": 0.15016368577221925,
+      "difference": 2.2315294419757582e-05
+     },
+     {
+      "sap": "17",
+      "ops": 17,
+      "sap_value": 0.15187043384544513,
+      "ops_value": 0.15189102863116244,
+      "difference": 2.0600162018116147e-05
+     },
+     {
+      "sap": "18",
+      "ops": 18,
+      "sap_value": 0.15545495353563318,
+      "ops_value": 0.15547417231417152,
+      "difference": 1.9223791478890933e-05
+     },
+     {
+      "sap": "19",
+      "ops": 19,
+      "sap_value": 0.15544351176113308,
+      "ops_value": 0.15546273643603423,
+      "difference": 1.9230208130590206e-05
+     },
+     {
+      "sap": "2",
+      "ops": 2,
+      "sap_value": 0.010726602059906122,
+      "ops_value": 0.010727638641464221,
+      "difference": 1.0497106737902902e-06
+     },
+     {
+      "sap": "20",
+      "ops": 20,
+      "sap_value": 0.15174356264617678,
+      "ops_value": 0.15176417114267893,
+      "difference": 2.0616187978053706e-05
+     },
+     {
+      "sap": "21",
+      "ops": 21,
+      "sap_value": 0.14991239919609534,
+      "ops_value": 0.14993470876284498,
+      "difference": 2.2315615470141258e-05
+     },
+     {
+      "sap": "22",
+      "ops": 22,
+      "sap_value": 0.14992180059134788,
+      "ops_value": 0.1499459719485503,
+      "difference": 2.417548847991382e-05
+     },
+     {
+      "sap": "23",
+      "ops": 23,
+      "sap_value": 0.15187700132905965,
+      "ops_value": 0.15190295052258704,
+      "difference": 2.5952538167978854e-05
+     },
+     {
+      "sap": "24",
+      "ops": 24,
+      "sap_value": 0.1558160537721685,
+      "ops_value": 0.15584401903219566,
+      "difference": 2.796797645247823e-05
+     },
+     {
+      "sap": "3",
+      "ops": 3,
+      "sap_value": 0.0190667736775392,
+      "ops_value": 0.019068458169006153,
+      "difference": 1.6985002806896628e-06
+     },
+     {
+      "sap": "4",
+      "ops": 4,
+      "sap_value": 0.0212730040987621,
+      "ops_value": 0.02127495818032601,
+      "difference": 1.9961640033322893e-06
+     },
+     {
+      "sap": "5",
+      "ops": 5,
+      "sap_value": 0.014752854733243946,
+      "ops_value": 0.014754183242444607,
+      "difference": 1.3660762751500753e-06
+     },
+     {
+      "sap": "6",
+      "ops": 6,
+      "sap_value": 0.003363889928283666,
+      "ops_value": 0.003364116263851671,
+      "difference": 2.2633556800467913e-07
+     },
+     {
+      "sap": "7",
+      "ops": 7,
+      "sap_value": 0.0025629871765075825,
+      "ops_value": 0.0025632353888331676,
+      "difference": 2.48212325585067e-07
+     },
+     {
+      "sap": "8",
+      "ops": 8,
+      "sap_value": 0.013526553592730702,
+      "ops_value": 0.013527838948091488,
+      "difference": 1.4055921485366829e-06
+     },
+     {
+      "sap": "9",
+      "ops": 9,
+      "sap_value": 0.019649503002107938,
+      "ops_value": 0.01965140215662814,
+      "difference": 2.0549984426622856e-06
+     }
+    ]
+   },
+   "reaction": {
+    "nodes": 4,
+    "sap_peak": 46.994845829313256,
+    "sap_peak_node": "1",
+    "ops_peak": 46.998915389575885,
+    "ops_peak_node": 1,
+    "peak_difference": 8.659588494894489e-05,
+    "rms_difference": 8.454306470867607e-05,
+    "r2": 0.9999999978889005,
+    "r2_sse": 0.999999987115648,
+    "signed_correlation": 0.9999999989444502,
+    "cosine_similarity": 0.9999999989456441,
+    "rmse": 0.0016220065030390996,
+    "rmse_magnitude": 0.0039730882919218865,
+    "max_abs": 0.004171260858606119,
+    "worst_difference": 8.875996473647915e-05,
+    "worst_node": "12",
+    "worst_node_tag": 12,
+    "worst_sap": 44.049728064012854,
+    "worst_ops": 44.053756324517984,
+    "worst_sap_vector": [
+     -40.167901102131495,
+     -9.279825242070526,
+     -15.517831905246808,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "worst_ops_vector": [
+     -40.171181507086,
+     -9.280687052,
+     -15.52026,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "per_node": [
+     {
+      "sap": "1",
+      "ops": 1,
+      "sap_value": 46.994845829313256,
+      "ops_value": 46.998915389575885,
+      "difference": 0.004088614812567634
+     },
+     {
+      "sap": "12",
+      "ops": 12,
+      "sap_value": 44.049728064012854,
+      "ops_value": 44.053756324517984,
+      "difference": 0.004171260858606119
+     },
+     {
+      "sap": "6",
+      "ops": 6,
+      "sap_value": 22.592225761896376,
+      "ops_value": 22.595872728176914,
+      "difference": 0.0037460630754281785
+     },
+     {
+      "sap": "7",
+      "ops": 7,
+      "sap_value": 15.845740106274848,
+      "ops_value": 15.849402188826671,
+      "difference": 0.0038720208548578016
+     }
+    ]
+   },
+   "reaction_assemblies": [
+    {
+     "joints": [
+      "1"
+     ],
+     "nodes": 1,
+     "sap_force": [
+      40.16790110213199,
+      -9.380964868141707,
+      22.517831905246915
+     ],
+     "ops_force": [
+      40.171180626766,
+      -9.381816989999999,
+      22.52012
+     ],
+     "sap_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ops_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sap_force_size": 46.994845829313256,
+     "ops_force_size": 46.998915389575885,
+     "sap_moment_size": 0.0,
+     "ops_moment_size": 0.0,
+     "force_difference": 8.659588494894489e-05,
+     "moment_difference": null,
+     "force_vector_difference": 8.70013453691839e-05,
+     "force_vector_difference_absolute": 0.004088614812567634,
+     "force_cosine": 0.9999999999648095,
+     "moment_vector_difference": null,
+     "moment_vector_difference_absolute": 0.0,
+     "moment_cosine": null
+    },
+    {
+     "joints": [
+      "6"
+     ],
+     "nodes": 1,
+     "sap_force": [
+      0.0,
+      -5.364174757928339,
+      21.946168094747172
+     ],
+     "ops_force": [
+      0.0,
+      -5.364209144,
+      21.949914
+     ],
+     "sap_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ops_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sap_force_size": 22.592225761896376,
+     "ops_force_size": 22.595872728176914,
+     "sap_moment_size": 0.0,
+     "ops_moment_size": 0.0,
+     "force_difference": 0.0001614257186951881,
+     "moment_difference": null,
+     "force_vector_difference": 0.00016581204149199933,
+     "force_vector_difference_absolute": 0.003746063075428178,
+     "force_cosine": 0.9999999992824306,
+     "moment_vector_difference": null,
+     "moment_vector_difference_absolute": 0.0,
+     "moment_cosine": null
+    },
+    {
+     "joints": [
+      "7"
+     ],
+     "nodes": 1,
+     "sap_force": [
+      0.0,
+      -5.263035131857252,
+      -14.946168094747346
+     ],
+     "ops_force": [
+      0.0,
+      -5.263065051999999,
+      -14.950039999999998
+     ],
+     "sap_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ops_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sap_force_size": 15.845740106274846,
+     "ops_force_size": 15.849402188826671,
+     "sap_moment_size": 0.0,
+     "ops_moment_size": 0.0,
+     "force_difference": 0.00023110833115172943,
+     "moment_difference": null,
+     "force_vector_difference": 0.0002443572107638253,
+     "force_vector_difference_absolute": 0.0038720208548578016,
+     "force_cosine": 0.999999996851035,
+     "moment_vector_difference": null,
+     "moment_vector_difference_absolute": 0.0,
+     "moment_cosine": null
+    },
+    {
+     "joints": [
+      "12"
+     ],
+     "nodes": 1,
+     "sap_force": [
+      -40.167901102131495,
+      -9.279825242070526,
+      -15.517831905246808
+     ],
+     "ops_force": [
+      -40.171181507086,
+      -9.280687052,
+      -15.52026
+     ],
+     "sap_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ops_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sap_force_size": 44.049728064012854,
+     "ops_force_size": 44.053756324517984,
+     "sap_moment_size": 0.0,
+     "ops_moment_size": 0.0,
+     "force_difference": 9.144802209167847e-05,
+     "moment_difference": null,
+     "force_vector_difference": 9.469436116709875e-05,
+     "force_vector_difference_absolute": 0.004171260858606119,
+     "force_cosine": 0.999999999697887,
+     "moment_vector_difference": null,
+     "moment_vector_difference_absolute": 0.0,
+     "moment_cosine": null
+    }
+   ],
+   "reaction_balance": {
+    "sap_force": [
+     4.973799150320701e-13,
+     -29.287999999997822,
+     13.999999999999932
+    ],
+    "ops_force": [
+     -8.803199946783025e-07,
+     -29.289778237999997,
+     13.999734
+    ],
+    "scale": 46.994845829313256,
+    "force_vector_difference_absolute": 0.001798023127577856,
+    "force_vector_difference": 3.826000694008726e-05,
+    "max_component_difference": 3.783900065621801e-05,
+    "force_cosine": 0.999999999518998
+   },
+   "inactive_reaction": {
+    "checked": false,
+    "dofs": []
+   },
+   "recipe": "combination",
+   "patterns": [
+    1,
+    3
+   ],
+   "load_weights": {
+    "1": 1.4,
+    "3": 1.4
+   }
+  },
+  {
+   "case": "1.4D+1.6L",
+   "displacement": {
+    "nodes": 24,
+    "sap_peak": 0.007022236769381491,
+    "sap_peak_node": "9",
+    "ops_peak": 0.0070222802559830435,
+    "ops_peak_node": 9,
+    "peak_difference": 6.192699417653352e-06,
+    "rms_difference": 4.434165778756251e-06,
+    "r2": 0.9999999999867142,
+    "r2_sse": 0.99999999995227,
+    "signed_correlation": 0.9999999999933571,
+    "cosine_similarity": 0.9999999999935071,
+    "rmse": 1.7977395257140588e-08,
+    "rmse_magnitude": 3.113776197311526e-08,
+    "max_abs": 4.7846620391748724e-08,
+    "worst_difference": 6.813586890201509e-06,
+    "worst_node": "21",
+    "worst_node_tag": 21,
+    "worst_sap": 0.006543898925788993,
+    "worst_ops": 0.006543942179456833,
+    "worst_sap_vector": [
+     0.0004769472832660883,
+     -7.237841665386182e-05,
+     -0.0065260934566346894,
+     3.4402357364046795e-05,
+     -0.00045559358005806236,
+     -1.2614291236213028e-05
+    ],
+    "worst_ops_vector": [
+     0.0004769527575149451,
+     -7.239921439731558e-05,
+     -0.006526136197546584,
+     3.44118991595056e-05,
+     -0.000455596459849772,
+     -1.261371245840671e-05
+    ],
+    "per_node": [
+     {
+      "sap": "1",
+      "ops": 1,
+      "sap_value": 0.0,
+      "ops_value": 0.0,
+      "difference": 0.0
+     },
+     {
+      "sap": "10",
+      "ops": 10,
+      "sap_value": 0.00696986910330773,
+      "ops_value": 0.006969910931386852,
+      "difference": 4.19560279082973e-08
+     },
+     {
+      "sap": "11",
+      "ops": 11,
+      "sap_value": 0.004702392077876749,
+      "ops_value": 0.00470241282866251,
+      "difference": 2.0797584748510954e-08
+     },
+     {
+      "sap": "12",
+      "ops": 12,
+      "sap_value": 0.0,
+      "ops_value": 0.0,
+      "difference": 0.0
+     },
+     {
+      "sap": "13",
+      "ops": 13,
+      "sap_value": 0.0021939488318530203,
+      "ops_value": 0.0021939600568321696,
+      "difference": 3.112048157068231e-08
+     },
+     {
+      "sap": "14",
+      "ops": 14,
+      "sap_value": 0.004913211179696903,
+      "ops_value": 0.004913233782864843,
+      "difference": 3.477456540319129e-08
+     },
+     {
+      "sap": "15",
+      "ops": 15,
+      "sap_value": 0.006612841512171872,
+      "ops_value": 0.006612872297084136,
+      "difference": 3.843884859770843e-08
+     },
+     {
+      "sap": "16",
+      "ops": 16,
+      "sap_value": 0.006543898925788988,
+      "ops_value": 0.006543929911790866,
+      "difference": 3.716928989014177e-08
+     },
+     {
+      "sap": "17",
+      "ops": 17,
+      "sap_value": 0.004703474842063901,
+      "ops_value": 0.004703494410356842,
+      "difference": 2.8427644578614586e-08
+     },
+     {
+      "sap": "18",
+      "ops": 18,
+      "sap_value": 0.0013096367806744507,
+      "ops_value": 0.001309640342181286,
+      "difference": 2.338735195800754e-08
+     },
+     {
+      "sap": "19",
+      "ops": 19,
+      "sap_value": 0.001309636780674454,
+      "ops_value": 0.0013096447523530143,
+      "difference": 2.4345698214870856e-08
+     },
+     {
+      "sap": "2",
+      "ops": 2,
+      "sap_value": 0.004702392077876748,
+      "ops_value": 0.0047024121906051675,
+      "difference": 2.0204125783327884e-08
+     },
+     {
+      "sap": "20",
+      "ops": 20,
+      "sap_value": 0.004703474842063908,
+      "ops_value": 0.0047035043798077415,
+      "difference": 3.5947470922067316e-08
+     },
+     {
+      "sap": "21",
+      "ops": 21,
+      "sap_value": 0.006543898925788993,
+      "ops_value": 0.006543942179456833,
+      "difference": 4.7846620391748724e-08
+     },
+     {
+      "sap": "22",
+      "ops": 22,
+      "sap_value": 0.006612841512171873,
+      "ops_value": 0.006612882771984776,
+      "difference": 4.724381280550626e-08
+     },
+     {
+      "sap": "23",
+      "ops": 23,
+      "sap_value": 0.004913211179696909,
+      "ops_value": 0.004913235674534306,
+      "difference": 3.608457057893115e-08
+     },
+     {
+      "sap": "24",
+      "ops": 24,
+      "sap_value": 0.002193948831853027,
+      "ops_value": 0.0021939615332373153,
+      "difference": 3.1703051860860174e-08
+     },
+     {
+      "sap": "3",
+      "ops": 3,
+      "sap_value": 0.006969869103307731,
+      "ops_value": 0.006969899562572441,
+      "difference": 3.069886314469303e-08
+     },
+     {
+      "sap": "4",
+      "ops": 4,
+      "sap_value": 0.007022236769381488,
+      "ops_value": 0.007022269894877379,
+      "difference": 3.3400240349897967e-08
+     },
+     {
+      "sap": "5",
+      "ops": 5,
+      "sap_value": 0.00494616949474437,
+      "ops_value": 0.004946189783249421,
+      "difference": 2.0740211357878898e-08
+     },
+     {
+      "sap": "6",
+      "ops": 6,
+      "sap_value": 0.0015420944210720114,
+      "ops_value": 0.0015421043159520441,
+      "difference": 9.894880032739264e-09
+     },
+     {
+      "sap": "7",
+      "ops": 7,
+      "sap_value": 0.0015420944210720131,
+      "ops_value": 0.0015421054511069998,
+      "difference": 1.1030034986715329e-08
+     },
+     {
+      "sap": "8",
+      "ops": 8,
+      "sap_value": 0.004946169494744377,
+      "ops_value": 0.004946200208843097,
+      "difference": 3.083317793181909e-08
+     },
+     {
+      "sap": "9",
+      "ops": 9,
+      "sap_value": 0.007022236769381491,
+      "ops_value": 0.0070222802559830435,
+      "difference": 4.364215234728231e-08
+     }
+    ]
+   },
+   "reaction": {
+    "nodes": 4,
+    "sap_peak": 13.500106018996162,
+    "sap_peak_node": "1",
+    "ops_peak": 13.500170018121183,
+    "ops_peak_node": 7,
+    "peak_difference": 4.740638698073781e-06,
+    "rms_difference": 3.680854509286249e-06,
+    "r2": 0.9999999999986209,
+    "r2_sse": 0.9999999999837417,
+    "signed_correlation": 0.9999999999993104,
+    "cosine_similarity": 0.9999999999994147,
+    "rmse": 2.028664388665825e-05,
+    "rmse_magnitude": 4.969192611586445e-05,
+    "max_abs": 6.400006900682663e-05,
+    "worst_difference": 4.740708622344992e-06,
+    "worst_node": "7",
+    "worst_node_tag": 7,
+    "worst_sap": 13.50010601899614,
+    "worst_ops": 13.500170018121183,
+    "worst_sap_vector": [
+     0.0,
+     0.05350256196278532,
+     13.499999999999972,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "worst_ops_vector": [
+     0.0,
+     0.053502468,
+     13.500064000000002,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "per_node": [
+     {
+      "sap": "1",
+      "ops": 1,
+      "sap_value": 13.500106018996162,
+      "ops_value": 13.500138009039906,
+      "difference": 3.687730380723131e-05
+     },
+     {
+      "sap": "12",
+      "ops": 12,
+      "sap_value": 13.500106018996155,
+      "ops_value": 13.500154015710468,
+      "difference": 4.8006823385260656e-05
+     },
+     {
+      "sap": "6",
+      "ops": 6,
+      "sap_value": 13.500106018996119,
+      "ops_value": 13.500152021575719,
+      "difference": 4.600598465314172e-05
+     },
+     {
+      "sap": "7",
+      "ops": 7,
+      "sap_value": 13.50010601899614,
+      "ops_value": 13.500170018121183,
+      "difference": 6.400006900682663e-05
+     }
+    ]
+   },
+   "reaction_assemblies": [
+    {
+     "joints": [
+      "1"
+     ],
+     "nodes": 1,
+     "sap_force": [
+      4.317449175950117e-14,
+      -0.053502561962792204,
+      13.499999999999993
+     ],
+     "ops_force": [
+      -1.8163794e-05,
+      -0.053500110000000003,
+      13.500032000000001
+     ],
+     "sap_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ops_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sap_force_size": 13.500106018996162,
+     "ops_force_size": 13.500138009039906,
+     "sap_moment_size": 0.0,
+     "ops_moment_size": 0.0,
+     "force_difference": 2.3696142607800803e-06,
+     "moment_difference": null,
+     "force_vector_difference": 2.7316306816658183e-06,
+     "force_vector_difference_absolute": 3.6877303807231304e-05,
+     "force_cosine": 0.9999999999990765,
+     "moment_vector_difference": null,
+     "moment_vector_difference_absolute": 0.0,
+     "moment_cosine": null
+    },
+    {
+     "joints": [
+      "6"
+     ],
+     "nodes": 1,
+     "sap_force": [
+      0.0,
+      -0.053502561962785335,
+      13.49999999999995
+     ],
+     "ops_force": [
+      0.0,
+      -0.053503304,
+      13.500046000000001
+     ],
+     "sap_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ops_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sap_force_size": 13.500106018996119,
+     "ops_force_size": 13.500152021575717,
+     "sap_moment_size": 0.0,
+     "ops_moment_size": 0.0,
+     "force_difference": 3.407571728203508e-06,
+     "moment_difference": null,
+     "force_vector_difference": 3.4078239525235056e-06,
+     "force_vector_difference_absolute": 4.600598465314172e-05,
+     "force_cosine": 0.9999999999999992,
+     "moment_vector_difference": null,
+     "moment_vector_difference_absolute": 0.0,
+     "moment_cosine": null
+    },
+    {
+     "joints": [
+      "7"
+     ],
+     "nodes": 1,
+     "sap_force": [
+      0.0,
+      0.05350256196278532,
+      13.499999999999972
+     ],
+     "ops_force": [
+      0.0,
+      0.053502468,
+      13.500064000000002
+     ],
+     "sap_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ops_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sap_force_size": 13.50010601899614,
+     "ops_force_size": 13.500170018121185,
+     "sap_moment_size": 0.0,
+     "ops_moment_size": 0.0,
+     "force_difference": 4.740638699784341e-06,
+     "moment_difference": null,
+     "force_vector_difference": 4.740708622344999e-06,
+     "force_vector_difference_absolute": 6.400006900682663e-05,
+     "force_cosine": 0.9999999999999996,
+     "moment_vector_difference": null,
+     "moment_vector_difference_absolute": 0.0,
+     "moment_cosine": null
+    },
+    {
+     "joints": [
+      "12"
+     ],
+     "nodes": 1,
+     "sap_force": [
+      6.367822935615663e-14,
+      0.053502561962800815,
+      13.499999999999986
+     ],
+     "ops_force": [
+      -3.411579999999997e-07,
+      0.053501828,
+      13.500048
+     ],
+     "sap_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ops_moment": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sap_force_size": 13.500106018996155,
+     "ops_force_size": 13.500154015710468,
+     "sap_moment_size": 0.0,
+     "ops_moment_size": 0.0,
+     "force_difference": 3.5552842507812574e-06,
+     "moment_difference": null,
+     "force_vector_difference": 3.556033065052208e-06,
+     "force_vector_difference_absolute": 4.8006823385260656e-05,
+     "force_cosine": 0.9999999999999973,
+     "moment_vector_difference": null,
+     "moment_vector_difference_absolute": 0.0,
+     "moment_cosine": null
+    }
+   ],
+   "reaction_balance": {
+    "sap_force": [
+     1.068527211156578e-13,
+     8.597289546941056e-15,
+     53.9999999999999
+    ],
+    "ops_force": [
+     -1.8504952000000002e-05,
+     8.819999999937211e-07,
+     54.00019
+    ],
+    "scale": 13.500106018996162,
+    "force_vector_difference_absolute": 0.0001909010508498562,
+    "force_vector_difference": 1.4140707530832501e-05,
+    "max_component_difference": 1.4073963555218741e-05,
+    "force_cosine": 0.9999999999999412
+   },
+   "inactive_reaction": {
+    "checked": false,
+    "dofs": []
+   },
+   "recipe": "combination",
+   "patterns": [
+    1,
+    2
+   ],
+   "load_weights": {
+    "1": 1.4,
+    "2": 1.6
+   }
+  }
+ ],
+ "skipped": [
+  {
+   "what": "static case Envelope",
+   "why": "the result case is not a static load case or linear-add combination"
+  }
+ ],
+ "ops_runs": [
+  "112 nodes, 164 elements, patterns [1, 2, 3]",
+  "modal 24 mode(s) via constraints(Transformation)",
+  "static pattern 1 via constraints(Transformation)",
+  "static pattern 2 via constraints(Transformation)",
+  "static pattern 3 via constraints(Transformation)",
+  "static pattern 1 via constraints(Transformation)",
+  "static pattern 2 via constraints(Transformation)",
+  "static pattern 3 via constraints(Transformation)",
+  "static pattern 1 via constraints(Transformation)",
+  "static pattern 3 via constraints(Transformation)",
+  "static pattern 1 via constraints(Transformation)",
+  "static pattern 2 via constraints(Transformation)"
+ ],
+ "definition": {
+  "node_tolerance": 1e-06,
+  "nodes": {
+   "sap_total": 24,
+   "ops_total": 112,
+   "matched": 24,
+   "sap_only": [],
+   "ops_only": [
+    900057,
+    900059,
+    900061,
+    900063,
+    900065,
+    900067,
+    900069,
+    900071,
+    900073,
+    900075,
+    900077,
+    900079,
+    900081,
+    900083,
+    900085,
+    900087,
+    900089,
+    900091,
+    900093,
+    900095,
+    900097,
+    900099,
+    900101,
+    900103,
+    900105,
+    900107,
+    900109,
+    900111,
+    900113,
+    900115,
+    900117,
+    900119,
+    900121,
+    900123,
+    900125,
+    900127,
+    900129,
+    900131,
+    900133,
+    900135,
+    900137,
+    900139,
+    900141,
+    900143,
+    900145,
+    900147,
+    900149,
+    900151,
+    900153,
+    900155,
+    900157,
+    900159,
+    900161,
+    900163,
+    900165,
+    900167,
+    900169,
+    900171,
+    900173,
+    900175,
+    900177,
+    900179,
+    900181,
+    900183,
+    900185,
+    900187,
+    900189,
+    900191,
+    900193,
+    900195,
+    900197,
+    900199,
+    900201,
+    900203,
+    900205,
+    900207,
+    900209,
+    900211,
+    900213,
+    900215,
+    900217,
+    900219,
+    900221,
+    900223,
+    900225,
+    900227,
+    900229,
+    900231
+   ],
+   "ops_only_on_joint": [
+    900057,
+    900059,
+    900061,
+    900063,
+    900065,
+    900067,
+    900069,
+    900071,
+    900073,
+    900075,
+    900077,
+    900079,
+    900081,
+    900083,
+    900085,
+    900087,
+    900089,
+    900091,
+    900093,
+    900095,
+    900097,
+    900099,
+    900101,
+    900103,
+    900105,
+    900107,
+    900109,
+    900111,
+    900113,
+    900115,
+    900117,
+    900119,
+    900121,
+    900123,
+    900125,
+    900127,
+    900129,
+    900131,
+    900133,
+    900135,
+    900137,
+    900139,
+    900141,
+    900143,
+    900145,
+    900147,
+    900149,
+    900151,
+    900153,
+    900155,
+    900157,
+    900159,
+    900161,
+    900163,
+    900165,
+    900167,
+    900169,
+    900171,
+    900173,
+    900175,
+    900177,
+    900179,
+    900181,
+    900183,
+    900185,
+    900187,
+    900189,
+    900191,
+    900193,
+    900195,
+    900197,
+    900199,
+    900201,
+    900203,
+    900205,
+    900207,
+    900209,
+    900211,
+    900213,
+    900215,
+    900217,
+    900219,
+    900221,
+    900223,
+    900225,
+    900227,
+    900229,
+    900231
+   ],
+   "ops_only_elsewhere": []
+  },
+  "elements": {
+   "matched": 76,
+   "sap_total": 76,
+   "sap_missing": [],
+   "sap_split": [],
+   "sap_unmatched_nodes": [],
+   "sap_shortened": [],
+   "ops_extra": [
+    {
+     "tag": 900058,
+     "type": "ZeroLength",
+     "nodes": [
+      1,
+      900057
+     ]
+    },
+    {
+     "tag": 900060,
+     "type": "ZeroLength",
+     "nodes": [
+      2,
+      900059
+     ]
+    },
+    {
+     "tag": 900062,
+     "type": "ZeroLength",
+     "nodes": [
+      2,
+      900061
+     ]
+    },
+    {
+     "tag": 900064,
+     "type": "ZeroLength",
+     "nodes": [
+      3,
+      900063
+     ]
+    },
+    {
+     "tag": 900066,
+     "type": "ZeroLength",
+     "nodes": [
+      3,
+      900065
+     ]
+    },
+    {
+     "tag": 900068,
+     "type": "ZeroLength",
+     "nodes": [
+      4,
+      900067
+     ]
+    },
+    {
+     "tag": 900070,
+     "type": "ZeroLength",
+     "nodes": [
+      4,
+      900069
+     ]
+    },
+    {
+     "tag": 900072,
+     "type": "ZeroLength",
+     "nodes": [
+      5,
+      900071
+     ]
+    },
+    {
+     "tag": 900074,
+     "type": "ZeroLength",
+     "nodes": [
+      5,
+      900073
+     ]
+    },
+    {
+     "tag": 900076,
+     "type": "ZeroLength",
+     "nodes": [
+      6,
+      900075
+     ]
+    },
+    {
+     "tag": 900078,
+     "type": "ZeroLength",
+     "nodes": [
+      11,
+      900077
+     ]
+    },
+    {
+     "tag": 900080,
+     "type": "ZeroLength",
+     "nodes": [
+      12,
+      900079
+     ]
+    },
+    {
+     "tag": 900082,
+     "type": "ZeroLength",
+     "nodes": [
+      10,
+      900081
+     ]
+    },
+    {
+     "tag": 900084,
+     "type": "ZeroLength",
+     "nodes": [
+      11,
+      900083
+     ]
+    },
+    {
+     "tag": 900086,
+     "type": "ZeroLength",
+     "nodes": [
+      9,
+      900085
+     ]
+    },
+    {
+     "tag": 900088,
+     "type": "ZeroLength",
+     "nodes": [
+      10,
+      900087
+     ]
+    },
+    {
+     "tag": 900090,
+     "type": "ZeroLength",
+     "nodes": [
+      8,
+      900089
+     ]
+    },
+    {
+     "tag": 900092,
+     "type": "ZeroLength",
+     "nodes": [
+      9,
+      900091
+     ]
+    },
+    {
+     "tag": 900094,
+     "type": "ZeroLength",
+     "nodes": [
+      7,
+      900093
+     ]
+    },
+    {
+     "tag": 900096,
+     "type": "ZeroLength",
+     "nodes": [
+      8,
+      900095
+     ]
+    },
+    {
+     "tag": 900098,
+     "type": "ZeroLength",
+     "nodes": [
+      13,
+      900097
+     ]
+    },
+    {
+     "tag": 900100,
+     "type": "ZeroLength",
+     "nodes": [
+      1,
+      900099
+     ]
+    },
+    {
+     "tag": 900102,
+     "type": "ZeroLength",
+     "nodes": [
+      14,
+      900101
+     ]
+    },
+    {
+     "tag": 900104,
+     "type": "ZeroLength",
+     "nodes": [
+      2,
+      900103
+     ]
+    },
+    {
+     "tag": 900106,
+     "type": "ZeroLength",
+     "nodes": [
+      15,
+      900105
+     ]
+    },
+    {
+     "tag": 900108,
+     "type": "ZeroLength",
+     "nodes": [
+      3,
+      900107
+     ]
+    },
+    {
+     "tag": 900110,
+     "type": "ZeroLength",
+     "nodes": [
+      16,
+      900109
+     ]
+    },
+    {
+     "tag": 900112,
+     "type": "ZeroLength",
+     "nodes": [
+      4,
+      900111
+     ]
+    },
+    {
+     "tag": 900114,
+     "type": "ZeroLength",
+     "nodes": [
+      17,
+      900113
+     ]
+    },
+    {
+     "tag": 900116,
+     "type": "ZeroLength",
+     "nodes": [
+      5,
+      900115
+     ]
+    },
+    {
+     "tag": 900118,
+     "type": "ZeroLength",
+     "nodes": [
+      18,
+      900117
+     ]
+    },
+    {
+     "tag": 900120,
+     "type": "ZeroLength",
+     "nodes": [
+      6,
+      900119
+     ]
+    },
+    {
+     "tag": 900122,
+     "type": "ZeroLength",
+     "nodes": [
+      24,
+      900121
+     ]
+    },
+    {
+     "tag": 900124,
+     "type": "ZeroLength",
+     "nodes": [
+      12,
+      900123
+     ]
+    },
+    {
+     "tag": 900126,
+     "type": "ZeroLength",
+     "nodes": [
+      23,
+      900125
+     ]
+    },
+    {
+     "tag": 900128,
+     "type": "ZeroLength",
+     "nodes": [
+      11,
+      900127
+     ]
+    },
+    {
+     "tag": 900130,
+     "type": "ZeroLength",
+     "nodes": [
+      22,
+      900129
+     ]
+    },
+    {
+     "tag": 900132,
+     "type": "ZeroLength",
+     "nodes": [
+      10,
+      900131
+     ]
+    },
+    {
+     "tag": 900134,
+     "type": "ZeroLength",
+     "nodes": [
+      21,
+      900133
+     ]
+    },
+    {
+     "tag": 900136,
+     "type": "ZeroLength",
+     "nodes": [
+      9,
+      900135
+     ]
+    },
+    {
+     "tag": 900138,
+     "type": "ZeroLength",
+     "nodes": [
+      20,
+      900137
+     ]
+    },
+    {
+     "tag": 900140,
+     "type": "ZeroLength",
+     "nodes": [
+      8,
+      900139
+     ]
+    },
+    {
+     "tag": 900142,
+     "type": "ZeroLength",
+     "nodes": [
+      19,
+      900141
+     ]
+    },
+    {
+     "tag": 900144,
+     "type": "ZeroLength",
+     "nodes": [
+      7,
+      900143
+     ]
+    },
+    {
+     "tag": 900146,
+     "type": "ZeroLength",
+     "nodes": [
+      22,
+      900145
+     ]
+    },
+    {
+     "tag": 900148,
+     "type": "ZeroLength",
+     "nodes": [
+      11,
+      900147
+     ]
+    },
+    {
+     "tag": 900150,
+     "type": "ZeroLength",
+     "nodes": [
+      13,
+      900149
+     ]
+    },
+    {
+     "tag": 900152,
+     "type": "ZeroLength",
+     "nodes": [
+      14,
+      900151
+     ]
+    },
+    {
+     "tag": 900154,
+     "type": "ZeroLength",
+     "nodes": [
+      14,
+      900153
+     ]
+    },
+    {
+     "tag": 900156,
+     "type": "ZeroLength",
+     "nodes": [
+      15,
+      900155
+     ]
+    },
+    {
+     "tag": 900158,
+     "type": "ZeroLength",
+     "nodes": [
+      15,
+      900157
+     ]
+    },
+    {
+     "tag": 900160,
+     "type": "ZeroLength",
+     "nodes": [
+      16,
+      900159
+     ]
+    },
+    {
+     "tag": 900162,
+     "type": "ZeroLength",
+     "nodes": [
+      16,
+      900161
+     ]
+    },
+    {
+     "tag": 900164,
+     "type": "ZeroLength",
+     "nodes": [
+      17,
+      900163
+     ]
+    },
+    {
+     "tag": 900166,
+     "type": "ZeroLength",
+     "nodes": [
+      17,
+      900165
+     ]
+    },
+    {
+     "tag": 900168,
+     "type": "ZeroLength",
+     "nodes": [
+      18,
+      900167
+     ]
+    },
+    {
+     "tag": 900170,
+     "type": "ZeroLength",
+     "nodes": [
+      23,
+      900169
+     ]
+    },
+    {
+     "tag": 900172,
+     "type": "ZeroLength",
+     "nodes": [
+      24,
+      900171
+     ]
+    },
+    {
+     "tag": 900174,
+     "type": "ZeroLength",
+     "nodes": [
+      22,
+      900173
+     ]
+    },
+    {
+     "tag": 900176,
+     "type": "ZeroLength",
+     "nodes": [
+      23,
+      900175
+     ]
+    },
+    {
+     "tag": 900178,
+     "type": "ZeroLength",
+     "nodes": [
+      21,
+      900177
+     ]
+    },
+    {
+     "tag": 900180,
+     "type": "ZeroLength",
+     "nodes": [
+      22,
+      900179
+     ]
+    },
+    {
+     "tag": 900182,
+     "type": "ZeroLength",
+     "nodes": [
+      20,
+      900181
+     ]
+    },
+    {
+     "tag": 900184,
+     "type": "ZeroLength",
+     "nodes": [
+      21,
+      900183
+     ]
+    },
+    {
+     "tag": 900186,
+     "type": "ZeroLength",
+     "nodes": [
+      19,
+      900185
+     ]
+    },
+    {
+     "tag": 900188,
+     "type": "ZeroLength",
+     "nodes": [
+      20,
+      900187
+     ]
+    },
+    {
+     "tag": 900190,
+     "type": "ZeroLength",
+     "nodes": [
+      13,
+      900189
+     ]
+    },
+    {
+     "tag": 900192,
+     "type": "ZeroLength",
+     "nodes": [
+      2,
+      900191
+     ]
+    },
+    {
+     "tag": 900194,
+     "type": "ZeroLength",
+     "nodes": [
+      15,
+      900193
+     ]
+    },
+    {
+     "tag": 900196,
+     "type": "ZeroLength",
+     "nodes": [
+      2,
+      900195
+     ]
+    },
+    {
+     "tag": 900198,
+     "type": "ZeroLength",
+     "nodes": [
+      3,
+      900197
+     ]
+    },
+    {
+     "tag": 900200,
+     "type": "ZeroLength",
+     "nodes": [
+      16,
+      900199
+     ]
+    },
+    {
+     "tag": 900202,
+     "type": "ZeroLength",
+     "nodes": [
+      15,
+      900201
+     ]
+    },
+    {
+     "tag": 900204,
+     "type": "ZeroLength",
+     "nodes": [
+      4,
+      900203
+     ]
+    },
+    {
+     "tag": 900206,
+     "type": "ZeroLength",
+     "nodes": [
+      5,
+      900205
+     ]
+    },
+    {
+     "tag": 900208,
+     "type": "ZeroLength",
+     "nodes": [
+      16,
+      900207
+     ]
+    },
+    {
+     "tag": 900210,
+     "type": "ZeroLength",
+     "nodes": [
+      18,
+      900209
+     ]
+    },
+    {
+     "tag": 900212,
+     "type": "ZeroLength",
+     "nodes": [
+      5,
+      900211
+     ]
+    },
+    {
+     "tag": 900214,
+     "type": "ZeroLength",
+     "nodes": [
+      24,
+      900213
+     ]
+    },
+    {
+     "tag": 900216,
+     "type": "ZeroLength",
+     "nodes": [
+      11,
+      900215
+     ]
+    },
+    {
+     "tag": 900218,
+     "type": "ZeroLength",
+     "nodes": [
+      10,
+      900217
+     ]
+    },
+    {
+     "tag": 900220,
+     "type": "ZeroLength",
+     "nodes": [
+      21,
+      900219
+     ]
+    },
+    {
+     "tag": 900222,
+     "type": "ZeroLength",
+     "nodes": [
+      9,
+      900221
+     ]
+    },
+    {
+     "tag": 900224,
+     "type": "ZeroLength",
+     "nodes": [
+      22,
+      900223
+     ]
+    },
+    {
+     "tag": 900226,
+     "type": "ZeroLength",
+     "nodes": [
+      21,
+      900225
+     ]
+    },
+    {
+     "tag": 900228,
+     "type": "ZeroLength",
+     "nodes": [
+      8,
+      900227
+     ]
+    },
+    {
+     "tag": 900230,
+     "type": "ZeroLength",
+     "nodes": [
+      19,
+      900229
+     ]
+    },
+    {
+     "tag": 900232,
+     "type": "ZeroLength",
+     "nodes": [
+      8,
+      900231
+     ]
+    }
+   ],
+   "ops_total": 164
+  },
+  "capped_frames": [],
+  "sections": {
+   "checked": true,
+   "sections": 1,
+   "missing": [],
+   "properties_wrong": [],
+   "thickness_idealised": [],
+   "stiffness_modified": {},
+   "element_counts_wrong": [],
+   "ok": true
+  }
+ },
+ "modal": {
+  "sap_case": "MODAL",
+  "sap_modes": 12,
+  "ops_modes": 24,
+  "pairs": [
+   {
+    "sap_mode": 1,
+    "ops_mode": 1,
+    "sap_modes": [
+     1
+    ],
+    "ops_modes": [
+     1
+    ],
+    "mac": 0.9999999999202546
+   },
+   {
+    "sap_mode": 2,
+    "ops_mode": 2,
+    "sap_modes": [
+     2
+    ],
+    "ops_modes": [
+     2
+    ],
+    "mac": 0.9999999998318438
+   },
+   {
+    "sap_mode": 3,
+    "ops_mode": 3,
+    "sap_modes": [
+     3
+    ],
+    "ops_modes": [
+     3
+    ],
+    "mac": 0.9999999986059195
+   },
+   {
+    "sap_mode": 4,
+    "ops_mode": 4,
+    "sap_modes": [
+     4
+    ],
+    "ops_modes": [
+     4
+    ],
+    "mac": 0.9999999924872285
+   },
+   {
+    "sap_mode": 5,
+    "ops_mode": 5,
+    "sap_modes": [
+     5
+    ],
+    "ops_modes": [
+     5
+    ],
+    "mac": 0.9999999942077925
+   },
+   {
+    "sap_mode": 6,
+    "ops_mode": 6,
+    "sap_modes": [
+     6
+    ],
+    "ops_modes": [
+     6
+    ],
+    "mac": 0.9999969369556686
+   },
+   {
+    "sap_mode": 7,
+    "ops_mode": 7,
+    "sap_modes": [
+     7
+    ],
+    "ops_modes": [
+     7
+    ],
+    "mac": 0.9999974559151917
+   },
+   {
+    "sap_mode": 8,
+    "ops_mode": 8,
+    "sap_modes": [
+     8
+    ],
+    "ops_modes": [
+     8
+    ],
+    "mac": 0.999999999940859
+   },
+   {
+    "sap_mode": 9,
+    "ops_mode": 9,
+    "sap_modes": [
+     9
+    ],
+    "ops_modes": [
+     9
+    ],
+    "mac": 0.999999999935408
+   },
+   {
+    "sap_mode": 10,
+    "ops_mode": 10,
+    "sap_modes": [
+     10
+    ],
+    "ops_modes": [
+     10
+    ],
+    "mac": 0.9999999991776203
+   },
+   {
+    "sap_mode": 11,
+    "ops_mode": 11,
+    "sap_modes": [
+     11
+    ],
+    "ops_modes": [
+     11
+    ],
+    "mac": 0.9999999998990146
+   },
+   {
+    "sap_mode": 12,
+    "ops_mode": 12,
+    "sap_modes": [
+     12
+    ],
+    "ops_modes": [
+     12
+    ],
+    "mac": 0.9999999965699131
+   }
+  ],
+  "periods": [
+   {
+    "sap_mode": 1,
+    "ops_mode": 1,
+    "mac": 0.9999999999202546,
+    "sap_period": 0.2850142592580171,
+    "ops_period": 0.2850201684536968,
+    "difference": 2.073298260621883e-05
+   },
+   {
+    "sap_mode": 2,
+    "ops_mode": 2,
+    "mac": 0.9999999998318438,
+    "sap_period": 0.11220308199705732,
+    "ops_period": 0.11220490042679526,
+    "difference": 1.6206593487227215e-05
+   },
+   {
+    "sap_mode": 3,
+    "ops_mode": 3,
+    "mac": 0.9999999986059195,
+    "sap_period": 0.051730096283683476,
+    "ops_period": 0.05172953126897924,
+    "difference": 1.0922359416079875e-05
+   },
+   {
+    "sap_mode": 4,
+    "ops_mode": 4,
+    "mac": 0.9999999924872285,
+    "sap_period": 0.04423449642477627,
+    "ops_period": 0.044233518260270194,
+    "difference": 2.2113160206029815e-05
+   },
+   {
+    "sap_mode": 5,
+    "ops_mode": 5,
+    "mac": 0.9999999942077925,
+    "sap_period": 0.0401164238703005,
+    "ops_period": 0.04011648490931993,
+    "difference": 1.521546876497472e-06
+   },
+   {
+    "sap_mode": 6,
+    "ops_mode": 6,
+    "mac": 0.9999969369556686,
+    "sap_period": 0.028616748122593027,
+    "ops_period": 0.02861668462645377,
+    "difference": 2.2188453762880015e-06
+   },
+   {
+    "sap_mode": 7,
+    "ops_mode": 7,
+    "mac": 0.9999974559151917,
+    "sap_period": 0.02849423091437768,
+    "ops_period": 0.02849387400669541,
+    "difference": 1.2525612056070702e-05
+   },
+   {
+    "sap_mode": 8,
+    "ops_mode": 8,
+    "mac": 0.999999999940859,
+    "sap_period": 0.021036537596036405,
+    "ops_period": 0.021036514700169692,
+    "difference": 1.088385700757528e-06
+   },
+   {
+    "sap_mode": 9,
+    "ops_mode": 9,
+    "mac": 0.999999999935408,
+    "sap_period": 0.019420901561735475,
+    "ops_period": 0.01942091254086796,
+    "difference": 5.653255823474454e-07
+   },
+   {
+    "sap_mode": 10,
+    "ops_mode": 10,
+    "mac": 0.9999999991776203,
+    "sap_period": 0.017298389150965716,
+    "ops_period": 0.017298290802710885,
+    "difference": 5.6853996041701465e-06
+   },
+   {
+    "sap_mode": 11,
+    "ops_mode": 11,
+    "mac": 0.9999999998990146,
+    "sap_period": 0.014757958460229037,
+    "ops_period": 0.014757955468599704,
+    "difference": 2.0271295255444596e-07
+   },
+   {
+    "sap_mode": 12,
+    "ops_mode": 12,
+    "mac": 0.9999999965699131,
+    "sap_period": 0.012894185929159578,
+    "ops_period": 0.01289418222429827,
+    "difference": 2.8732805069816393e-07
+   }
+  ],
+  "mac_all": [
+   {
+    "sap_mode": 1,
+    "ops_mode": 1,
+    "sap_modes": [
+     1
+    ],
+    "ops_modes": [
+     1
+    ],
+    "mac": 0.9999999998991913
+   },
+   {
+    "sap_mode": 2,
+    "ops_mode": 2,
+    "sap_modes": [
+     2
+    ],
+    "ops_modes": [
+     2
+    ],
+    "mac": 0.9999999998081384
+   },
+   {
+    "sap_mode": 3,
+    "ops_mode": 3,
+    "sap_modes": [
+     3
+    ],
+    "ops_modes": [
+     3
+    ],
+    "mac": 0.9999999984131698
+   },
+   {
+    "sap_mode": 4,
+    "ops_mode": 4,
+    "sap_modes": [
+     4
+    ],
+    "ops_modes": [
+     4
+    ],
+    "mac": 0.999999993680491
+   },
+   {
+    "sap_mode": 5,
+    "ops_mode": 5,
+    "sap_modes": [
+     5
+    ],
+    "ops_modes": [
+     5
+    ],
+    "mac": 0.9999999920789876
+   },
+   {
+    "sap_mode": 6,
+    "ops_mode": 6,
+    "sap_modes": [
+     6
+    ],
+    "ops_modes": [
+     6
+    ],
+    "mac": 0.999998754995718
+   },
+   {
+    "sap_mode": 7,
+    "ops_mode": 7,
+    "sap_modes": [
+     7
+    ],
+    "ops_modes": [
+     7
+    ],
+    "mac": 0.9999938192867642
+   },
+   {
+    "sap_mode": 8,
+    "ops_mode": 8,
+    "sap_modes": [
+     8
+    ],
+    "ops_modes": [
+     8
+    ],
+    "mac": 0.9999999999346297
+   },
+   {
+    "sap_mode": 9,
+    "ops_mode": 9,
+    "sap_modes": [
+     9
+    ],
+    "ops_modes": [
+     9
+    ],
+    "mac": 0.9999999999477645
+   },
+   {
+    "sap_mode": 10,
+    "ops_mode": 10,
+    "sap_modes": [
+     10
+    ],
+    "ops_modes": [
+     10
+    ],
+    "mac": 0.9999999991868793
+   },
+   {
+    "sap_mode": 11,
+    "ops_mode": 11,
+    "sap_modes": [
+     11
+    ],
+    "ops_modes": [
+     11
+    ],
+    "mac": 0.9999999999474851
+   },
+   {
+    "sap_mode": 12,
+    "ops_mode": 12,
+    "sap_modes": [
+     12
+    ],
+    "ops_modes": [
+     12
+    ],
+    "mac": 0.9999999966166001
+   }
+  ],
+  "unpaired_sap": [],
+  "unpaired_ops": [
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "oversampled_modes": 12
+ }
+}

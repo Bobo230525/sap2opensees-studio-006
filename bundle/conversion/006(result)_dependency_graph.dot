@@ -1,0 +1,103 @@
+// 006(result).s2k model-definition functions and their dependencies
+// A -> B  means A has to be converted before B.  Dashed = not decidable from the export.
+digraph s2k {
+  rankdir=LR;
+  graph [fontname="Helvetica", fontsize=11, splines=spline, nodesep=0.25, ranksep=1.1];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor=white];
+  edge [fontname="Helvetica", fontsize=8, color="#777777"];
+
+  subgraph "cluster_Coordinates" {
+    label="Coordinates"; color="#4d7ea8"; style=dashed; fontsize=10;
+    "F01" [label="F01\nGlobal coordinate system", fillcolor="#4d7ea822", color="#4d7ea8"];
+    "F03" [label="F03\nCartesian coordinate directions", fillcolor="#4d7ea822", color="#4d7ea8"];
+  }
+  subgraph "cluster_Frame_elements" {
+    label="Frame elements"; color="#b4552f"; style=dashed; fontsize=10;
+    "F109" [label="F109\nNon-prismatic frame sections", fillcolor="#b4552f22", color="#b4552f"];
+    "F14" [label="F14\nFrame section material", fillcolor="#b4552f22", color="#b4552f"];
+    "F15" [label="F15\nSection mass/weight per length", fillcolor="#b4552f22", color="#b4552f"];
+    "F51" [label="F51\nFrame objects", fillcolor="#b4552f22", color="#b4552f"];
+    "F52" [label="F52\nFrame section geometry", fillcolor="#b4552f22", color="#b4552f"];
+    "F87" [label="F87\nInsertion points", fillcolor="#b4552f22", color="#b4552f"];
+    "F88" [label="F88\nEnd releases", fillcolor="#b4552f22", color="#b4552f"];
+  }
+  subgraph "cluster_Loads" {
+    label="Loads"; color="#c0392b"; style=dashed; fontsize=10;
+    "F07" [label="F07\nJoint force load", fillcolor="#c0392b22", color="#c0392b"];
+    "F103" [label="F103\nMass source", fillcolor="#c0392b22", color="#c0392b"];
+    "F32" [label="F32\nLoad pattern", fillcolor="#c0392b22", color="#c0392b"];
+  }
+  subgraph "cluster_Materials" {
+    label="Materials"; color="#c1743a"; style=dashed; fontsize=10;
+    "F05" [label="F05\nIsotropic elastic constants E, ν", fillcolor="#c1743a22", color="#c1743a"];
+    "F06" [label="F06\nMass density", fillcolor="#c1743a22", color="#c1743a"];
+    "F117" [label="F117\nInternal shear curve", fillcolor="#c1743a22", color="#c1743a"];
+    "F124" [label="F124\nThermal expansion", fillcolor="#c1743a22", color="#c1743a"];
+    "F130" [label="F130\nTime-dependent properties", fillcolor="#c1743a22", color="#c1743a"];
+    "F135" [label="F135\nMaterial strength parameters", fillcolor="#c1743a22", color="#c1743a"];
+    "F136" [label="F136\nCoupled von Mises data", fillcolor="#c1743a22", color="#c1743a"];
+    "F29" [label="F29\nUniaxial material", fillcolor="#c1743a22", color="#c1743a"];
+    "F31" [label="F31\nWeight density", fillcolor="#c1743a22", color="#c1743a"];
+    "F78" [label="F78\nNonlinear stress-strain curve", fillcolor="#c1743a22", color="#c1743a"];
+    "F79" [label="F79\nHysteresis model", fillcolor="#c1743a22", color="#c1743a"];
+  }
+  subgraph "cluster_Meshing" {
+    label="Meshing"; color="#4b8b3b"; style=dashed; fontsize=10;
+    "F116" [label="F116\nAutomatic meshing", fillcolor="#4b8b3b22", color="#4b8b3b"];
+  }
+  subgraph "cluster_Model_framework" {
+    label="Model framework"; color="#2c3e50"; style=dashed; fontsize=10;
+    "F36" [label="F36\nObject → element analysis model", fillcolor="#2c3e5022", color="#2c3e50"];
+  }
+  subgraph "cluster_Objects_and_joints" {
+    label="Objects and joints"; color="#5f8fd0"; style=dashed; fontsize=10;
+    "F04" [label="F04\nJoint (point) objects", fillcolor="#5f8fd022", color="#5f8fd0"];
+    "F09" [label="F09\nRestraint supports", fillcolor="#5f8fd022", color="#5f8fd0"];
+    "F13" [label="F13\nAvailable degrees of freedom", fillcolor="#5f8fd022", color="#5f8fd0"];
+    "F44" [label="F44\nElement self-mass at joints", fillcolor="#5f8fd022", color="#5f8fd0"];
+  }
+  subgraph "cluster_Plane_elements" {
+    label="Plane elements"; color="#8a9a5b"; style=dashed; fontsize=10;
+    "F25" [label="F25\nIncompatible bending modes", fillcolor="#8a9a5b22", color="#8a9a5b"];
+  }
+
+  "F05" -> "F06";
+  "F05" -> "F31";
+  "F05" -> "F124";
+  "F05" -> "F135";
+  "F05" -> "F29";
+  "F29" -> "F78";
+  "F29" -> "F79";
+  "F78" -> "F79";
+  "F135" -> "F117";
+  "F135" -> "F136";
+  "F14" -> "F130";
+  "F05" -> "F14";
+  "F52" -> "F109";
+  "F52" -> "F87";
+  "F01" -> "F04";
+  "F04" -> "F51";
+  "F04" -> "F09";
+  "F14" -> "F51";
+  "F52" -> "F51";
+  "F109" -> "F51";
+  "F87" -> "F51";
+  "F13" -> "F09";
+  "F13" -> "F36";
+  "F09" -> "F36";
+  "F51" -> "F116";
+  "F116" -> "F36";
+  "F51" -> "F36";
+  "F36" -> "F44";
+  "F06" -> "F44";
+  "F103" -> "F44";
+  "F32" -> "F103";
+  "F04" -> "F07";
+  "F32" -> "F07";
+  "F36" -> "F88";
+  "F36" -> "F124";
+  "F52" -> "F124";
+  "F14" -> "F124";
+  "F32" -> "F124";
+  "F52" -> "F15" [style=dashed, color="#aaaaaa"];
+}

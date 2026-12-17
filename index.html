@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAP2OpenSees Studio · 006(result)</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">S2O</span>
+      <div>
+        <strong>SAP2OpenSees Studio</strong>
+        <span>Published conversion and evaluation result</span>
+      </div>
+    </div>
+    <div id="globalStatus" class="status-pill neutral">Loading result</div>
+  </header>
+
+  <main>
+    <section id="launcherView" class="launcher hidden">
+      <div class="hero">
+        <p class="eyebrow">Research prototype · local only</p>
+        <h1>Convert, compare, inspect.</h1>
+        <p class="lede">
+          Choose one SAP2000 export containing analysis results. The converter reads its
+          model-definition tables to produce OpenSees; the evaluator reads the analysis result
+          tables from the same file.
+        </p>
+      </div>
+
+      <div class="input-grid single">
+        <article class="drop-card" data-kind="model">
+          <div class="step-number">01</div>
+          <div>
+            <h2>SAP2000 model with analysis results</h2>
+            <p>One <code>.s2k</code> export containing both model definitions and result tables.</p>
+          </div>
+          <input id="modelPath" class="path-input" type="text" spellcheck="false"
+                 placeholder="Drop a .s2k here, paste its path, or choose a file">
+          <button class="secondary choose-file" data-kind="model">Choose file</button>
+          <p class="drop-hint">Drop target or paste a full path</p>
+        </article>
+      </div>
+
+      <div id="inspectionPanel" class="inspection panel hidden"></div>
+
+      <details class="options panel">
+        <summary>Advanced options</summary>
+        <div class="option-grid">
+          <label>
+            Modes to compare
+            <input id="maxModes" type="number" value="20" min="1" max="50">
+          </label>
+          <label>
+            Timeout per OpenSees run (seconds)
+            <input id="timeout" type="number" value="900" min="60" max="7200">
+          </label>
+          <label class="check-row">
+            <input id="noStatic" type="checkbox">
+            Skip static comparison
+          </label>
+        </div>
+      </details>
+
+      <div class="launch-row">
+        <button id="startButton" class="primary" disabled>Start Converting</button>
+        <p id="launchHint" class="muted">Choose one model-with-results file to begin.</p>
+      </div>
+
+      <section id="jobPanel" class="job panel hidden">
+        <div class="job-heading">
+          <div>
+            <p class="eyebrow">Current run</p>
+            <h2 id="jobPhase">Preparing</h2>
+          </div>
+          <strong id="jobPercent">0%</strong>
+        </div>
+        <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+        <div id="jobResultActions" class="job-actions hidden">
+          <button id="openResultButton" class="primary">Open result workspace</button>
+          <button id="showOutputButton" class="secondary">Show output folder</button>
+        </div>
+        <details class="log-details" open>
+          <summary>Run log</summary>
+          <pre id="jobLog" class="log-output">Waiting for a run…</pre>
+        </details>
+      </section>
+    </section>
+
+    <section id="bundleView" class="workspace hidden">
+      <aside class="sidebar">
+        <div class="side-model">
+          <span class="eyebrow">Result bundle</span>
+          <h2 id="sideModelName">—</h2>
+          <p id="sideModelMeta" class="muted"></p>
+        </div>
+        <nav id="mainNav">
+          <button data-view="overview" class="active"><strong>Overview</strong><small>Status, metrics and summary</small></button>
+          <button data-view="geometry"><strong>Geometry</strong><small>Undeformed model check</small></button>
+          <button data-view="modal"><strong>Mode shapes</strong><small>Periods, MAC and animation</small></button>
+          <button data-view="static"><strong>Static results</strong><small>Displacement and difference</small></button>
+          <button data-view="conversion"><strong>Conversion report</strong><small>Warnings, logs and functions</small></button>
+          <button data-view="evaluation"><strong>Evaluation report</strong><small>Criteria and detailed evidence</small></button>
+          <button data-view="figures"><strong>Evaluator figures</strong><small>Browse every saved figure</small></button>
+          <button data-view="exports"><strong>Download files</strong><small>Open converter outputs</small></button>
+        </nav>
+        <div class="sidebar-actions">
+          <button id="backToLauncher" class="ghost hidden">New conversion</button>
+        </div>
+      </aside>
+
+      <div class="content">
+        <section id="view-overview" class="view active">
+          <div class="view-heading">
+            <div>
+              <p class="eyebrow">At a glance</p>
+              <h1>Evaluation overview</h1>
+            </div>
+            <div id="bundleStatus" class="status-pill neutral">—</div>
+          </div>
+          <p class="view-description">
+            Start here for the run status, model-match summary, modal and static headline metrics,
+            warnings, and the evaluator's saved images.
+          </p>
+          <div id="overviewWarnings"></div>
+          <div id="metricCards" class="metric-grid"></div>
+          <div class="two-column">
+            <article class="panel">
+              <div class="panel-heading">
+                <h2>Files</h2>
+              </div>
+              <dl id="fileDetails" class="details-list"></dl>
+            </article>
+            <article class="panel">
+              <div class="panel-heading">
+                <h2>Static comparison</h2>
+              </div>
+              <div id="overviewStatic" class="compact-table"></div>
+            </article>
+          </div>
+          <article class="panel">
+            <div class="panel-heading">
+              <h2>Existing evaluator figures</h2>
+              <span class="muted">Static images generated by the evaluator</span>
+            </div>
+            <div id="overviewFigures" class="figure-groups"></div>
+          </article>
+        </section>
+
+        <section id="view-geometry" class="view">
+          <div class="view-heading">
+            <div>
+              <p class="eyebrow">Undeformed geometry</p>
+              <h1>Geometry comparison</h1>
+            </div>
+            <button id="geometryReset" class="secondary">Reset view</button>
+          </div>
+          <p class="view-description">
+            Compare the undeformed input model, SAP2000 analysis reference and converted
+            OpenSees geometry. Rotate the model and switch individual layers on or off.
+          </p>
+          <div class="viewer-shell">
+            <canvas id="modelCanvas" aria-label="Interactive 3D model view"></canvas>
+            <div id="viewerHover" class="viewer-hover hidden"></div>
+            <div class="viewer-legend">
+              <span><i class="swatch base"></i>Base model</span>
+              <span><i class="swatch result"></i>SAP2000</span>
+              <span><i class="swatch ops"></i>OpenSees</span>
+            </div>
+          </div>
+          <div class="viewer-controls panel">
+            <label class="check-row"><input id="showBase" type="checkbox" checked> Base</label>
+            <label class="check-row"><input id="showResult" type="checkbox" checked> SAP analysis reference</label>
+            <label class="check-row"><input id="showOps" type="checkbox" checked> OpenSees</label>
+            <button id="geometryPanMode" class="secondary">Pan mode: off</button>
+          </div>
+          <p class="muted viewer-note">
+            Drag to rotate. Use Shift-drag, middle-drag, or Pan mode to translate the view.
+            This page intentionally shows the undeformed model only.
+          </p>
+          <article class="panel embedded-figures">
+            <div class="panel-heading">
+              <h2>Saved geometry and matching figures</h2>
+              <span class="muted">One plot per image</span>
+            </div>
+            <div id="geometryFigures" class="figure-groups"></div>
+          </article>
+        </section>
+
+        <section id="view-modal" class="view">
+          <div class="view-heading">
+            <div>
+              <p class="eyebrow">Mode pairing by MAC</p>
+              <h1>Mode-shape comparison</h1>
+            </div>
+            <select id="modeSelect" class="select"></select>
+          </div>
+          <p class="view-description">
+            Examine one MAC-paired mode at a time. Orange is SAP2000 and blue is OpenSees;
+            the pale grey lines are the undeformed reference. Eigenvector signs are aligned so
+            the same physical direction is shown on both sides. Pairs are selected from the
+            full MAC matrix, not by mode number: SAP2000 mode 1 may correctly pair with
+            OpenSees mode 2. Drag to rotate; Shift-drag, middle-drag, or Pan mode pans the view.
+          </p>
+          <div class="pairing-controls panel">
+            <label class="check-row">
+              <input id="manualPairing" type="checkbox">
+              Manual pairing
+            </label>
+            <span id="autoPairingLabel" class="muted">Default: best available pairing by MAC</span>
+            <div id="manualPairingControls" class="manual-pairing hidden">
+              <label>
+                SAP2000 mode
+                <select id="sapManualMode" class="select compact-select"></select>
+              </label>
+              <label>
+                OpenSees mode
+                <select id="opsManualMode" class="select compact-select"></select>
+              </label>
+              <button id="applyManualPair" class="primary">Compare this pair</button>
+            </div>
+          </div>
+          <div id="modeMetrics" class="metric-grid"></div>
+          <div class="viewer-shell compact-viewer">
+            <canvas id="modalCanvas" aria-label="Interactive mode shape view"></canvas>
+            <div class="viewer-legend">
+              <span><i class="swatch result"></i>SAP2000</span>
+              <span><i class="swatch ops"></i>OpenSees</span>
+              <span><i class="swatch ghost"></i>Undeformed reference</span>
+              <span><i class="swatch diff"></i>Difference</span>
+            </div>
+          </div>
+          <div class="viewer-controls panel">
+            <label class="check-row"><input id="modalShowResult" type="checkbox" checked> SAP2000</label>
+            <label class="check-row"><input id="modalShowOps" type="checkbox" checked> OpenSees</label>
+            <label>
+              View
+              <select id="modalViewMode" class="select compact-select">
+                <option value="overlay">Overlay shapes</option>
+                <option value="difference">Difference vectors</option>
+              </select>
+            </label>
+            <label class="range-row">
+              Shape scale
+              <input id="modalScale" type="range" min="0" max="4" step="0.1" value="1">
+              <output id="modalScaleValue">1.0×</output>
+            </label>
+            <button id="playMode" class="secondary" disabled>Loading…</button>
+            <button id="resetMode" class="secondary">Reset view</button>
+            <button id="modalPanMode" class="secondary">Pan mode: off</button>
+          </div>
+          <article class="panel embedded-figures">
+            <div class="panel-heading">
+              <h2>Saved mode-shape figures</h2>
+              <span class="muted">One image per paired mode</span>
+            </div>
+            <div id="modalFigures" class="figure-groups"></div>
+          </article>
+        </section>
+
+        <section id="view-static" class="view">
+          <div class="view-heading">
+            <div>
+              <p class="eyebrow">Linear static result</p>
+              <h1>Static displacement comparison</h1>
+            </div>
+            <select id="caseSelect" class="select"></select>
+          </div>
+          <p class="view-description">
+            This page shows amplified deformation, not just undeformed geometry. Compare the
+            SAP2000 and OpenSees displacement fields, animate the shared deformation scale, or
+            switch to difference vectors to see where the two models separate. Use Shift-drag,
+            middle-drag, or Pan mode to translate the view.
+          </p>
+          <div id="staticVerdict"></div>
+          <article class="panel static-criteria-panel">
+            <div class="panel-heading">
+              <h2>Evaluator criteria</h2>
+              <span class="muted">The complete current static verdict from the evaluator</span>
+            </div>
+            <div id="staticCriteria"></div>
+          </article>
+          <div id="staticCaseTable" class="panel static-case-table"></div>
+          <div id="staticMetrics" class="metric-grid"></div>
+          <div class="viewer-shell compact-viewer">
+            <canvas id="staticCanvas" aria-label="Interactive static deformation view"></canvas>
+            <div id="staticErrorBadge" class="viewer-error-badge hidden"></div>
+            <div class="viewer-legend">
+              <span><i class="swatch result"></i>SAP2000</span>
+              <span><i class="swatch ops"></i>OpenSees</span>
+              <span><i class="swatch ghost"></i>Undeformed reference</span>
+              <span><i class="swatch diff"></i>Difference</span>
+            </div>
+          </div>
+          <div class="viewer-controls panel">
+            <label class="check-row"><input id="staticShowResult" type="checkbox" checked> SAP2000</label>
+            <label class="check-row"><input id="staticShowOps" type="checkbox" checked> OpenSees</label>
+            <label>
+              View
+              <select id="staticViewMode" class="select compact-select">
+                <option value="overlay-difference">Overlay shapes + difference markers</option>
+                <option value="overlay">Deformed shapes only</option>
+                <option value="difference">Difference vectors</option>
+              </select>
+            </label>
+            <label class="range-row">
+              Deformation scale
+              <input id="staticScale" type="range" min="0" max="4" step="0.1" value="1">
+              <output id="staticScaleValue">1.0×</output>
+            </label>
+            <button id="playStatic" class="secondary" disabled>Loading…</button>
+            <button id="resetStatic" class="secondary">Reset view</button>
+            <button id="staticPanMode" class="secondary">Pan mode: off</button>
+          </div>
+          <div id="staticFigures" class="figure-groups"></div>
+        </section>
+
+        <section id="view-conversion" class="view">
+          <div class="view-heading">
+            <div>
+              <p class="eyebrow">Converter diagnostics</p>
+              <h1>Conversion report and log</h1>
+            </div>
+            <select id="conversionSelect" class="select">
+              <option value="conversion_report">Conversion report</option>
+              <option value="conversion_log">Conversion log</option>
+              <option value="dependency_report">Function dependency report</option>
+              <option value="unlisted_features">Unlisted features</option>
+            </select>
+          </div>
+          <p class="view-description">
+            Read what the converter changed, what needs engineering judgement, which model
+            functions were converted, and which features were not implemented.
+          </p>
+          <article id="conversionReport" class="panel report markdown"></article>
+        </section>
+
+        <section id="view-evaluation" class="view">
+          <div class="view-heading">
+            <div>
+              <p class="eyebrow">Evaluator diagnostics</p>
+              <h1>Evaluation criteria and evidence</h1>
+            </div>
+            <select id="evaluationSelect" class="select">
+              <option value="evaluation_report">Evaluation summary</option>
+              <option value="evaluation_visual">Visual report</option>
+            </select>
+          </div>
+          <p class="view-description">
+            Read the evaluator's verdict, then inspect the model-definition, modal and static
+            evidence behind it. The visual companion contains the separately saved figures.
+          </p>
+          <article id="evaluationReport" class="panel report markdown"></article>
+        </section>
+
+        <section id="view-figures" class="view">
+          <div class="view-heading">
+            <div>
+              <p class="eyebrow">Saved evaluation figures</p>
+              <h1>Evaluator figure browser</h1>
+            </div>
+          </div>
+          <p class="view-description">
+            Browse every evaluator image after it has been split into its own file. Filter by
+            category or open a card at full size. Images are grouped in the same folders used
+            inside the result bundle.
+          </p>
+          <div id="figureFilters" class="figure-filters"></div>
+          <article class="panel">
+            <div id="figureBrowser" class="figure-groups"></div>
+          </article>
+        </section>
+
+        <section id="view-exports" class="view">
+          <div class="view-heading">
+            <div>
+              <p class="eyebrow">Published bundle</p>
+              <h1>Open converter outputs</h1>
+            </div>
+          </div>
+          <p class="view-description">
+            Open or download the converted OpenSees model, reports, metrics and dependency graph
+            directly from this published result bundle.
+          </p>
+          <div class="panel">
+            <div id="artifactList" class="artifact-list"></div>
+            <p id="exportStatus" class="muted"></p>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

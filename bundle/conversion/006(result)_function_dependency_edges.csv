@@ -1,0 +1,135 @@
+row_type,prerequisite_id,dependent_id,prerequisite,dependent,why
+prerequisite,F05,F06,"F05 Isotropic elastic constants E, ν",F06 Mass density,Mass density `UnitMass` is a key of the *same* material record whose elastic constants F05 reads (`MATERIAL PROPERTIES 02 - BASIC MECHANICAL PROPERTIES`).
+prerequisite,F05,F31,"F05 Isotropic elastic constants E, ν",F31 Weight density,Weight density `UnitWeight` is the same record again; self-weight (F17) is built from it.
+prerequisite,F05,F124,"F05 Isotropic elastic constants E, ν",F124 Thermal expansion,The thermal expansion coefficient `A1` is a key of the same record.
+prerequisite,F05,F135,"F05 Isotropic elastic constants E, ν",F135 Material strength parameters,"The strength tables 03A-03F are keyed by `Material`, so a material must exist before its strength can be read."
+prerequisite,F05,F29,"F05 Isotropic elastic constants E, ν",F29 Uniaxial material,Every material starts as a record in 01-GENERAL with the basic mechanical properties; 03E/03F then declare which of them behave as uniaxial (rebar/tendon) materials.
+prerequisite,F29,F78,F29 Uniaxial material,F78 Nonlinear stress-strain curve,"Every row of `MATERIAL PROPERTIES 04 - USER STRESS-STRAIN CURVES` carries `Material=<uniaxial material>`, so the curve cannot be read without it."
+prerequisite,F29,F79,F29 Uniaxial material,F79 Hysteresis model,`SSHysType` (hysteresis on load reversal) is a key of the uniaxial material tables 03A-03G.
+prerequisite,F78,F79,F78 Nonlinear stress-strain curve,F79 Hysteresis model,"The hysteresis model describes how the *direct stress-strain curve* behaves on reversal, so it needs the curve first."
+prerequisite,F135,F117,F135 Material strength parameters,F117 Internal shear curve,"The internal shear curve is computed from the direct stress-strain curve; where the model gives that curve as steel/concrete parameters (03A/03B) rather than user points, it is the strength data that feeds it."
+prerequisite,F135,F136,F135 Material strength parameters,F136 Coupled von Mises data,"`MATERIAL PROPERTIES 03J` repeats the yield stress of 03A-03F (in this model: A416Gr270 1.68991e+06, A615Gr60 455054, A992Fy50 379212), so the coupled von Mises data is derived from the strength data."
+prerequisite,F14,F130,F14 Frame section material,F130 Time-dependent properties,The effective size for time-dependent behaviour of a frame section is stored on the section (`FRAME SECTION PROPERTIES 13 - TIME DEPENDENT`).
+prerequisite,F05,F14,"F05 Isotropic elastic constants E, ν",F14 Frame section material,"Every frame section names its material (`FRAME SECTION PROPERTIES 01 - GENERAL`; here 1 A992Fy50, 1 Bamboo); E, G and ν come from it."
+prerequisite,F52,F109,F52 Frame section geometry,F109 Non-prismatic frame sections,"The non-prismatic / bridge classification is read off the section geometry (`Shape`, `t2b`, `tfb`)."
+prerequisite,F52,F87,F52 Frame section geometry,F87 Insertion points,The insertion point of a frame is its section centroid offset (`CGOffset2`/`CGOffset3`; non-zero on 0 of the 2 sections).
+prerequisite,F01,F04,F01 Global coordinate system,F04 Joint (point) objects,Joint coordinates are stored in the GLOBAL system that F01 describes (`GLOBAL Cartesian`).
+prerequisite,F04,F51,F04 Joint (point) objects,F51 Frame objects,`CONNECTIVITY - FRAME` names the two joints of each frame (here 76).
+prerequisite,F04,F09,F04 Joint (point) objects,F09 Restraint supports,"Restraints are joint assignments (`JOINT RESTRAINT ASSIGNMENTS`, here 4 joints)."
+prerequisite,F14,F51,F14 Frame section material,F51 Frame objects,"A frame element carries a section, and the section carries its material."
+prerequisite,F52,F51,F52 Frame section geometry,F51 Frame objects,"… and the section's geometric properties (A, I22, I33, J)."
+prerequisite,F109,F51,F109 Non-prismatic frame sections,F51 Frame objects,The non-prismatic/bridge idealisation of a section has to be reproduced by the frame element; here it fires on 1 of the 2 sections.
+prerequisite,F87,F51,F87 Insertion points,F51 Frame objects,The insertion point shifts the section relative to the frame centreline.
+prerequisite,F13,F09,F13 Available degrees of freedom,F09 Restraint supports,A restraint suppresses a degree of freedom; only the active DOF (here UXUYUZRXRYRZ) can be restrained.
+prerequisite,F13,F36,F13 Available degrees of freedom,F36 Object → element analysis model,The element model carries only the active degrees of freedom.
+prerequisite,F09,F36,F09 Restraint supports,F36 Object → element analysis model,The restraints are the boundary conditions of the analysis model.
+prerequisite,F51,F116,F51 Frame objects,F116 Automatic meshing,`FRAME AUTO MESH ASSIGNMENTS` references frame objects (here 76 rows).
+prerequisite,F116,F36,F116 Automatic meshing,F36 Object → element analysis model,The meshing decides the element discretisation the analysis model is built from.
+prerequisite,F51,F36,F51 Frame objects,F36 Object → element analysis model,"The 76 frame objects are re-emitted as frame elements, each carrying the section, local axes, insertion point and end offsets resolved above."
+prerequisite,F36,F44,F36 Object → element analysis model,F44 Element self-mass at joints,Element self-mass is lumped at the joints of the elements.
+prerequisite,F06,F44,F06 Mass density,F44 Element self-mass at joints,The mass comes from the material mass density F06.
+prerequisite,F103,F44,F103 Mass source,F44 Element self-mass at joints,The mass source decides whether the element self-mass is included (here `Elements=Yes Masses=Yes Loads=No`).
+prerequisite,F32,F103,F32 Load pattern,F103 Mass source,The `Loads` contribution of the mass source names load patterns (here `no load pattern`).
+prerequisite,F04,F07,F04 Joint (point) objects,F07 Joint force load,"A joint load is applied to the joint's node (`JOINT LOADS - FORCE`, here 48 row(s))."
+prerequisite,F32,F07,F32 Load pattern,F07 Joint force load,"… and it belongs to a load pattern, so the pattern has to exist first."
+prerequisite,F36,F88,F36 Object → element analysis model,F88 End releases,"An end release is a property of the element it hinges (`FRAME RELEASE ASSIGNMENTS 1 - GENERAL`, here 44 row(s))."
+prerequisite,F36,F124,F36 Object → element analysis model,F124 Thermal expansion,"A frame temperature load acts on the element, and the equivalent load needs the element's local axes and its length (`FRAME LOADS - TEMPERATURE`, here 0 row(s))."
+prerequisite,F52,F124,F52 Frame section geometry,F124 Thermal expansion,"… and the section's A, I22 and I33, which turn the thermal strain into forces and moments."
+prerequisite,F14,F124,F14 Frame section material,F124 Thermal expansion,"… and which material the section uses, because the expansion coefficient A1 is a material property."
+prerequisite,F32,F124,F32 Load pattern,F124 Thermal expansion,… and it belongs to a load pattern.
+unconfirmed,F52,F15,F52 Frame section geometry,F15 Section mass/weight per length,"Additional section mass/weight per unit length is a property of the frame section, but the export writes no key for it (undecidable)."
+not_applicable,F68,F130,F68 Shell section material,F130 Time-dependent properties,… and for an area section on the area section (`AREA SECTION PROPERTY - TIME DEPENDENT`). The manual gates both to concrete/tendon materials.
+not_applicable,F05,F68,"F05 Isotropic elastic constants E, ν",F68 Shell section material,Every area section names its material (`AREA SECTION PROPERTIES`; here `none`).
+not_applicable,F05,F19,"F05 Isotropic elastic constants E, ν",F19 Cable section + material,"`CABLE SECTION DEFINITIONS` · `Material=none`; that material is an isotropic one, so the cable route reads F05."
+not_applicable,F06,F111,F06 Mass density,F111 Cable objects,"A cable element is emitted with a **mass per unit length** (`rho`), which is the cable's material mass density (F06) times the section area - so the mass density has to be read before the element is written."
+not_applicable,F31,F111,F31 Weight density,F111 Cable objects,"… and the `CatenaryCable` element also takes the cable's **weight per unit length** (its own catenary solve needs it), which is the material weight density (F31) times the area."
+not_applicable,F05,F111,"F05 Isotropic elastic constants E, ν",F111 Cable objects,"The element takes `E` as well, from the cable section's material - the same record F05 reads."
+not_applicable,F29,F142,F29 Uniaxial material,F142 Tendon section + material,"`TENDON SECTION DEFINITIONS` · `Material=none`, a *tendon* material (03F) - i.e. a uniaxial material - not an isotropic one."
+not_applicable,F29,F132,F29 Uniaxial material,F132 Frame rebar layout,The rebar layout names its longitudinal and confinement bar materials (`RebarMatL`/`RebarMatC`); those are rebar (uniaxial) materials.
+not_applicable,F14,F132,F14 Frame section material,F132 Frame rebar layout,The rebar layout is attached to a concrete frame section (`FRAME SECTION PROPERTIES 02 - CONCRETE COLUMN`; here none).
+not_applicable,F133,F52,F133 Polygon (bridge) section geometry,F52 Frame section geometry,"For a `Shape=""Bridge Section""` section the geometric properties of 01-GENERAL (A, J, I22, I33, S, Z) are computed by SAP2000 from the polygon rows of `FRAME SECTION PROPERTIES 06 - POLYGON DATA` (here 0 rows for 0 sections)."
+not_applicable,F27,F98,F27 Plane section thickness,F98 Shell type / thickness formulation,"The thickness formulation (`Shell-Thin`, `BendThick`) acts on the plane thickness (`Thickness`)."
+not_applicable,F98,F69,F98 Shell type / thickness formulation,F69 Shell drilling DOF,`DrillDOF` is a property of the shell section type (here `none` with `DrillDOF=n/a`).
+not_applicable,F04,F67,F04 Joint (point) objects,F67 Shell (area) objects,"`CONNECTIVITY - AREA` names the joints of each area object (here 0, n/a)."
+not_applicable,F04,F60,F04 Joint (point) objects,F60 Two-joint link objects,`CONNECTIVITY - LINK` names the two joints of each link (here 0).
+not_applicable,F04,F20,F04 Joint (point) objects,F20 Zero- vs finite-length links,Whether a link is zero- or finite-length is decided by the distance between its two joints.
+not_applicable,F04,F127,F04 Joint (point) objects,F127 Tendon objects,"A tendon object is a chain of points/joints (`TENDON LAYOUT DATA 02 - SEGMENTS`, here 0 rows for 0 tendons)."
+not_applicable,F04,F83,F04 Joint (point) objects,F83 Joint local axes,"Joint local axes are joint assignments (`JOINT LOCAL AXES ASSIGNMENTS 1 - TYPICAL`, here 0 joints)."
+not_applicable,F04,F45,F04 Joint (point) objects,F45 Body constraint,"A body constraint is defined over a set of joints (`JOINT CONSTRAINT ASSIGNMENTS`, here 0 rows over 0 definitions)."
+not_applicable,F04,F139,F04 Joint (point) objects,F139 Foundation (soil-spring) properties,A foundation (soil) spring is assigned to a joint; here the properties `[]` are defined.
+not_applicable,F119,F51,F119 End offsets / rigid-end factor,F51 Frame objects,End offsets lengthen/shorten the frame element (here 0 frames carry a non-zero offset or `RigidFactor`).
+not_applicable,F68,F67,F68 Shell section material,F67 Shell (area) objects,"An area element carries a section, and the section carries its material."
+not_applicable,F27,F67,F27 Plane section thickness,F67 Shell (area) objects,… and its thickness.
+not_applicable,F98,F67,F98 Shell type / thickness formulation,F67 Shell (area) objects,… and its type / thickness formulation.
+not_applicable,F69,F67,F69 Shell drilling DOF,F67 Shell (area) objects,… and its drilling-DOF flag.
+not_applicable,F25,F67,F25 Incompatible bending modes,F67 Shell (area) objects,"The incompatible-bending-mode flag changes the formulation of the plane/shell element; note where it sits in this model: 1 solid and 0 area section(s) carry `InComp=Yes`, and the solid-property table is where it usually sits."
+not_applicable,F67,F100,F67 Shell (area) objects,F100 Shell joint offsets + overwrites,"The joint offsets and thickness overwrites are per area object (`AREA OVERWRITES - JOINT OFFSETS`, here 0 rows, 0 of them non-zero)."
+not_applicable,F67,F114,F67 Shell (area) objects,F114 Edge constraints,"Edge constraints are per area object (`AREA EDGE CONSTRAINT ASSIGNMENTS`, here 0 constrained areas)."
+not_applicable,F100,F36,F100 Shell joint offsets + overwrites,F36 Object → element analysis model,The overwritten joint offsets change the geometry of the emitted shell elements.
+not_applicable,F114,F36,F114 Edge constraints,F36 Object → element analysis model,The edge constraints change how the shell edge degrees of freedom are tied in the analysis model.
+not_applicable,F62,F36,F62 Fixed DOF in link properties,F36 Object → element analysis model,Fixing a DOF makes the link element rigid in it (here the fixed DOF are `none fixed`).
+not_applicable,F93,F36,F93 Link internal deformations,F36 Object → element analysis model,The link's internal deformation length locates the shear springs along the emitted element.
+not_applicable,F132,F51,F132 Frame rebar layout,F51 Frame objects,The rebar layout belongs to the emitted frame element: it is what a fibre section in OpenSees is built from.
+not_applicable,F52,F16,F52 Frame section geometry,F16 Property modifiers,"The eight frame property modifiers scale the section stiffness terms of F52 (`AMod`, `A2Mod`, `A3Mod`, `JMod`, `I2Mod`, `I3Mod`, `MMod`, `WMod`); here 0 sections carry a factor other than 1."
+not_applicable,F98,F16,F98 Shell type / thickness formulation,F16 Property modifiers,The ten shell property modifiers scale the area section's stiffness terms (`F11Mod` … `WMod`).
+not_applicable,F16,F51,F16 Property modifiers,F51 Frame objects,"The frame element is emitted with the modified section stiffnesses, not the nominal ones."
+not_applicable,F16,F67,F16 Property modifiers,F67 Shell (area) objects,The shell element is emitted with the modified section stiffnesses.
+not_applicable,F11,F62,F11 Uncoupled linear link stiffness,F62 Fixed DOF in link properties,`Fixed=Yes` replaces the stiffness of the uncoupled linear link property for that DOF (`LINK PROPERTY DEFINITIONS 02 - LINEAR`).
+not_applicable,F11,F93,F11 Uncoupled linear link stiffness,F93 Link internal deformations,The internal deformation length / shear-spring location is a key of the link property (`LINK PROPERTY DEFINITIONS 01 - GENERAL`).
+not_applicable,F11,F20,F11 Uncoupled linear link stiffness,F20 Zero- vs finite-length links,A link element cannot be emitted without the property set it points at (`LINK PROPERTY ASSIGNMENTS` · `LinkProp`).
+not_applicable,F20,F60,F20 Zero- vs finite-length links,F60 Two-joint link objects,The two-joint link object is emitted once its length type (zero/finite) and its property are known.
+not_applicable,F11,F21,F11 Uncoupled linear link stiffness,F21 Nonlinear viscous damper,A viscous damper is one of the link property types of `LINK PROPERTY DEFINITIONS 01 - GENERAL`.
+not_applicable,F21,F60,F21 Nonlinear viscous damper,F60 Two-joint link objects,The link element is emitted with the damper material on the DOF it acts in.
+not_applicable,F51,F84,F51 Frame objects,F84 Element local axes,"Element local axes rotate the frame elements (`FRAME LOCAL AXES ASSIGNMENTS 1 - TYPICAL`, here 0 frames)."
+not_applicable,F83,F09,F83 Joint local axes,F09 Restraint supports,"Where a restrained joint also carries a local-axes assignment, the restraint directions have to be read in the rotated joint local system; here 0 of the 4 restrained joints do."
+not_applicable,F45,F85,F45 Body constraint,F85 Constrained DOF / master joints,A body constraint is the constraint type that produces the constrained-DOF / master-joint behaviour.
+not_applicable,F04,F10,F04 Joint (point) objects,F10 Equal constraint,"An equal constraint is defined over a set of joints (`JOINT CONSTRAINT ASSIGNMENTS` · `Type=Equal`, or the names defined in `CONSTRAINT DEFINITIONS - EQUAL`)."
+not_applicable,F10,F36,F10 Equal constraint,F36 Object → element analysis model,An equal constraint ties degrees of freedom of the analysis model together.
+not_applicable,F04,F46,F04 Joint (point) objects,F46 Diaphragm constraint,A diaphragm constraint is defined over a set of joints (`JOINT CONSTRAINT ASSIGNMENTS` · `Type=Diaphragm`).
+not_applicable,F46,F36,F46 Diaphragm constraint,F36 Object → element analysis model,The diaphragm ties those joints together in the plane of the deck.
+not_applicable,F04,F42,F04 Joint (point) objects,F42 Null degrees of freedom,A null (zero-stiffness) degree of freedom is a property of a joint.
+not_applicable,F43,F42,F43 Spring supports at joints,F42 Null degrees of freedom,"A joint spring is stiffness to the ground, so a joint that has one is held even though no element touches it (here 0 uncoupled spring row(s))."
+not_applicable,F42,F36,F42 Null degrees of freedom,F36 Object → element analysis model,The joints no element touches decide which degrees of freedom the analysis model actually gets.
+not_applicable,F83,F36,F83 Joint local axes,F36 Object → element analysis model,The joint local axes orient joint restraints and springs in the analysis model.
+not_applicable,F84,F36,F84 Element local axes,F36 Object → element analysis model,The element local axes set the element orientation in the analysis model.
+not_applicable,F85,F36,F85 Constrained DOF / master joints,F36 Object → element analysis model,The constraint equations are part of the analysis model.
+not_applicable,F139,F36,F139 Foundation (soil-spring) properties,F36 Object → element analysis model,The foundation springs are emitted as joint springs on the element model.
+not_applicable,F142,F58,F142 Tendon section + material,F58 Tendon modelling choice,`ModelOpt=Loads/Elements` is a key of the tendon section definition (here `n/a`).
+not_applicable,F142,F127,F142 Tendon section + material,F127 Tendon objects,Each tendon object is assigned a tendon section (`TENDON SECTION ASSIGNMENTS`).
+not_applicable,F127,F138,F127 Tendon objects,F138 Tendon profile (segments),The segment path belongs to the tendon object (`TENDON LAYOUT DATA 02 - SEGMENTS`).
+not_applicable,F127,F59,F127 Tendon objects,F59 Tendon discretisation,"The discretisation is stored per tendon (`TENDON LAYOUT DATA 01 - GENERAL`: `MaxDiscLen`, `NumSegs`)."
+not_applicable,F59,F92,F59 Tendon discretisation,F92 Tendon connectivity,"The discretisation turns the tendon path into a chain of segments, which is the tendon connectivity."
+not_applicable,F138,F92,F138 Tendon profile (segments),F92 Tendon connectivity,… and the path gives the geometry of that chain.
+not_applicable,F92,F36,F92 Tendon connectivity,F36 Object → element analysis model,The tendon connectivity is one of the connectivity tables the element model is built from.
+not_applicable,F127,F36,F127 Tendon objects,F36 Object → element analysis model,So is the tendon object itself.
+not_applicable,F67,F116,F67 Shell (area) objects,F116 Automatic meshing,`AREA AUTO MESH ASSIGNMENTS` references area objects (here 0 rows).
+not_applicable,F04,F144,F04 Joint (point) objects,F144 Area auto meshing (the analysis mesh of a meshed area object),"A meshed area object's mesh lies on the joints of its corners and edges: `CONNECTIVITY - AREA` names them, `JOINT COORDINATES` gives their positions."
+not_applicable,F144,F67,F144 Area auto meshing (the analysis mesh of a meshed area object),F67 Shell (area) objects,"The area objects with a mesh assignment (here 0 row(s)) are emitted as the mesh SAP2000 analyses, not as the exported object."
+not_applicable,F144,F116,F144 Area auto meshing (the analysis mesh of a meshed area object),F116 Automatic meshing,"The joints the area mesher generates are joints of the analysis model, so a meshed frame is cut at them as well."
+not_applicable,F67,F36,F67 Shell (area) objects,F36 Object → element analysis model,"The 0 shell objects are re-emitted as shell elements, each carrying the section, thickness formulation, drilling DOF and the joint offsets / edge constraints resolved above."
+not_applicable,F60,F36,F60 Two-joint link objects,F36 Object → element analysis model,"The 0 link objects are re-emitted as link/support elements, carrying the linear property and its fixed-DOF pattern."
+not_applicable,F36,F17,F36 Object → element analysis model,F17 Element self-weight / gravity,"Self-weight is applied to the elements (frames, shells, links) even though the multiplier lives on the load pattern."
+not_applicable,F31,F17,F31 Weight density,F17 Element self-weight / gravity,The magnitude of self-weight is the material weight density F31.
+not_applicable,F32,F17,F32 Load pattern,F17 Element self-weight / gravity,The load pattern carries `SelfWtMult` (here `none`).
+not_applicable,F36,F91,F36 Object → element analysis model,F91 Tendon prestress load,Tendon prestress modelled as loads is applied to the element model.
+not_applicable,F58,F91,F58 Tendon modelling choice,F91 Tendon prestress load,Prestress becomes equivalent loads only when `ModelOpt=Loads`; with `ModelOpt=Elements` the tendon is a truss chain with initial strain instead.
+not_applicable,F32,F91,F32 Load pattern,F91 Tendon prestress load,"Each prestress row names a load pattern (`TENDON LOADS - TENSION FORCE OR STRESS`, here 0 rows)."
+not_applicable,F138,F91,F138 Tendon profile (segments),F91 Tendon prestress load,Computing the equivalent load needs the tendon path geometry.
+not_applicable,F59,F91,F59 Tendon discretisation,F91 Tendon prestress load,… and the discretisation the load is spread over.
+not_applicable,F36,F33,F36 Object → element analysis model,F33 Lane definition,"The lane is measured on the deck elements (its centreline and eccentricity are not written to the .s2k, only the assignment is)."
+not_applicable,F34,F33,F34 Vehicle live-load definition,F33 Lane definition,The lane assignment names a vehicle class (here `none`).
+not_applicable,F32,F33,F32 Load pattern,F33 Lane definition,The lane is assigned to a moving-load case built on a load pattern.
+not_applicable,F36,F08,F36 Object → element analysis model,F08 Frame span load (uniform),"A distributed span load is applied to the element, in the element's own local 2/3 axes (`FRAME LOADS - DISTRIBUTED`, here 0 row(s))."
+not_applicable,F32,F08,F32 Load pattern,F08 Frame span load (uniform),… and it belongs to a load pattern.
+not_applicable,F09,F80,F09 Restraint supports,F80 Ground displacement load,"A ground displacement load moves a restrained joint (`JOINT LOADS - GROUND DISPLACEMENT`, here 0 row(s))."
+not_applicable,F32,F80,F32 Load pattern,F80 Ground displacement load,… and it belongs to a load pattern.
+not_applicable,F36,F18,F36 Object → element analysis model,F18 Frame as truss or cable,"Whether a member is a truss or a beam is settled on the element: a section with no bending stiffness, or both ends released about both axes (here none), leaves a member that carries axial force only."
+not_applicable,F18,F88,F18 Frame as truss or cable,F88 End releases,"A member emitted as a truss already has both ends pinned, so its releases are not written and none is lost."
+not_applicable,F04,F43,F04 Joint (point) objects,F43 Spring supports at joints,"A joint spring is anchored to the joint it holds (`JOINT SPRING ASSIGNMENTS 1 - UNCOUPLED`, here 0 row(s))."
+not_applicable,F13,F43,F13 Available degrees of freedom,F43 Spring supports at joints,… and only the active degrees of freedom can carry a spring.
+not_applicable,F04,F143,F04 Joint (point) objects,F143 Joint added mass,"An added mass belongs to a joint (`JOINT ADDED MASS ASSIGNMENTS`, here 0 row(s) with a non-zero mass)."
+not_applicable,F143,F44,F143 Joint added mass,F44 Element self-mass at joints,The joint mass and the element mass land on the same nodes: both are added into the one `ops.mass` of that joint.
+not_applicable,F04,F105,F04 Joint (point) objects,F105 Coupled 6x6 spring stiffness,"A joint spring is anchored to the joint it holds (`JOINT SPRING ASSIGNMENTS 2 - COUPLED`, here 0 row(s))."
+not_applicable,F13,F105,F13 Available degrees of freedom,F105 Coupled 6x6 spring stiffness,… and only the active degrees of freedom can carry a spring.
+not_applicable,F52,F53,F52 Frame section geometry,F53 Frame tension/compression limits,"A tension/compression limit is assigned to the frame object and carried as the member's axial material, which the element takes from its section; SAP2000 writes the assignment in FRAME TENSION AND COMPRESSION LIMITS (empty in every export in this project)."
+not_applicable,F85,F86,F85 Constrained DOF / master joints,F86 Automatic master joints,"Automatic master joints are generated by the solver at analysis time; the export stores only the constraint assignment, so the master joints must be derived from the constraint equations of F85."
